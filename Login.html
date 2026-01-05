@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - مستشفى الإحسان الحديث</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f3f4f6;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,0) 0, hsla(253,16%,7%,0) 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,0) 0, hsla(225,39%,30%,0) 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,0) 0, hsla(339,49%,30%,0) 50%);
+        }
+        
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232563eb' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .input-group:focus-within {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+        
+        .input-group:focus-within i {
+            color: #2563eb;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Blobs Animation */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 bg-slate-50 bg-pattern relative overflow-hidden">
+
+    <!-- Background Elements -->
+    <div class="absolute top-0 right-0 w-72 h-72 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob pointer-events-none"></div>
+    <div class="absolute top-0 left-0 w-72 h-72 bg-red-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000 pointer-events-none"></div>
+    <div class="absolute -bottom-32 left-20 w-72 h-72 bg-indigo-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000 pointer-events-none"></div>
+
+    <!-- Login Card (More Compact) -->
+    <div class="bg-white/90 backdrop-blur-xl w-full max-w-sm rounded-2xl shadow-2xl border border-white/50 p-6 relative z-10 fade-in-up mx-auto">
+        
+        <!-- Header -->
+        <div class="text-center mb-6">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-tr from-blue-600 to-blue-500 rounded-2xl shadow-lg mb-4 transform rotate-3 hover:rotate-0 transition-transform duration-300">
+                <i class="fas fa-heartbeat text-3xl text-white animate-pulse"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-800 mb-1">تسجيل الدخول</h2>
+            <p class="text-slate-500 text-xs font-medium">لوحة تحكم إدارة المستشفى</p>
+        </div>
+
+        <!-- Form -->
+        <form id="loginForm" class="space-y-4" onsubmit="handleLogin(event)">
+            
+            <!-- Name Input -->
+            <div class="space-y-1.5">
+                <label class="text-xs font-bold text-slate-700 block mr-1">الاسم الكامل</label>
+                <div class="input-group flex items-center bg-white border border-slate-200 rounded-xl px-3 py-2.5 transition-all duration-200">
+                    <i class="fas fa-user text-slate-400 ml-2 transition-colors text-base"></i>
+                    <input type="text" id="name" required class="w-full bg-transparent border-none outline-none text-slate-700 placeholder-slate-400 text-sm font-medium h-full" placeholder="أدخل اسمك">
+                </div>
+            </div>
+
+            <!-- Email Input -->
+            <div class="space-y-1.5">
+                <label class="text-xs font-bold text-slate-700 block mr-1">البريد الإلكتروني</label>
+                <div class="input-group flex items-center bg-white border border-slate-200 rounded-xl px-3 py-2.5 transition-all duration-200">
+                    <i class="fas fa-envelope text-slate-400 ml-2 transition-colors text-base"></i>
+                    <input type="email" id="email" required class="w-full bg-transparent border-none outline-none text-slate-700 placeholder-slate-400 text-sm font-medium h-full" placeholder="admin@ehsan.com">
+                </div>
+            </div>
+
+            <!-- Password Input -->
+            <div class="space-y-1.5">
+                <div class="flex justify-between items-center mr-1">
+                    <label class="text-xs font-bold text-slate-700">كلمة المرور</label>
+                </div>
+                <div class="input-group flex items-center bg-white border border-slate-200 rounded-xl px-3 py-2.5 transition-all duration-200 relative">
+                    <i class="fas fa-lock text-slate-400 ml-2 transition-colors text-base"></i>
+                    <input type="password" id="password" required class="w-full bg-transparent border-none outline-none text-slate-700 placeholder-slate-400 text-sm font-medium h-full" placeholder="••••••••">
+                    <button type="button" onclick="togglePassword()" class="text-slate-400 hover:text-blue-600 focus:outline-none p-1 transition-colors">
+                        <i class="fas fa-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-2">
+                <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-lg shadow-blue-200/50 transform transition-all duration-200 hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2 relative overflow-hidden group text-sm">
+                    <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-shimmer"></span>
+                    <span id="btnText" class="relative z-10">دخول</span>
+                    <i class="fas fa-arrow-left group-hover:-translate-x-1 transition-transform relative z-10" id="btnIcon"></i>
+                    <svg id="loadingSpinner" class="animate-spin h-4 w-4 text-white hidden relative z-10" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center mt-4 border-t border-slate-100 pt-4">
+                <p class="text-[10px] text-slate-400 font-medium">
+                    جميع الحقوق محفوظة &copy; 2026 <br>
+                    <span class="text-blue-600 font-bold mt-1 inline-block">مستشفى الإحسان الحديث</span>
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnIcon = document.getElementById('btnIcon');
+            const spinner = document.getElementById('loadingSpinner');
+
+            // Simulate Loading State
+            btn.disabled = true;
+            btnText.textContent = 'جاري التحقق...';
+            btnIcon.classList.add('hidden');
+            spinner.classList.remove('hidden');
+            
+            // Simulation only, no redirection
+            setTimeout(() => {
+                btnText.textContent = 'تم التحقق';
+                spinner.classList.add('hidden');
+                
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btnText.textContent = 'دخول';
+                    btnIcon.classList.remove('hidden');
+                }, 2000);
+            }, 1500);
+        }
+    </script>
+    
+    <style>
+        @keyframes shimmer {
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        .animate-shimmer {
+            animation: shimmer 1.5s infinite;
+        }
+    </style>
+</body>
+</html>

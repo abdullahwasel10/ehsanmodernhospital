@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - مستشفى الإحسان الحديث</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f8fafc; }
+        .sidebar { transition: transform 0.3s ease-in-out; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-item.active { background-color: #2563eb; color: white; box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4); }
+        .nav-item:hover:not(.active) { background-color: #1e293b; color: white; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <div id="sidebarOverlay" class="fixed inset-0 bg-slate-900/50 z-20 hidden lg:hidden backdrop-blur-sm transition-opacity" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar fixed inset-y-0 right-0 z-30 w-72 bg-slate-900 text-white transform translate-x-full lg:translate-x-0 flex flex-col h-full shadow-2xl border-l border-slate-800">
+        <div class="h-24 flex items-center gap-4 px-6 border-b border-slate-800 bg-gradient-to-r from-slate-900 to-slate-800">
+            <div class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-900/50 hover:rotate-12 transition-transform duration-300">
+                <i class="fas fa-heartbeat text-2xl animate-pulse"></i>
+            </div>
+            <div>
+                <h1 class="font-extrabold text-xl tracking-wide text-white">إحسان</h1>
+                <p class="text-[10px] text-blue-400 font-bold uppercase tracking-wider">Medical Admin</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto py-6 px-3 space-y-1">
+            <a href="#" onclick="switchTab('dashboard', this)" class="nav-item active flex items-center gap-4 px-4 py-3.5 rounded-xl transition-all duration-200 text-slate-400 group mb-4">
+                <span class="w-6 flex justify-center"><i class="fas fa-th-large text-lg group-hover:scale-110 transition-transform"></i></span>
+                <span class="font-medium">لوحة المعلومات</span>
+            </a>
+            
+            <div class="mb-4">
+                <p class="px-4 text-[10px] font-bold text-slate-500 mb-2 uppercase tracking-wider">الأطباء</p>
+                <a href="#" onclick="switchTab('doctors-list', this)" class="nav-item flex items-center gap-4 px-4 py-2.5 rounded-xl transition-all duration-200 text-slate-400 group mb-1">
+                    <span class="w-6 flex justify-center"><i class="fas fa-user-md text-lg"></i></span>
+                    <span class="font-medium">قائمة الأطباء</span>
+                    <span id="nav-doc-count" class="mr-auto bg-slate-700 text-xs px-2 py-0.5 rounded-md text-white font-bold">0</span>
+                </a>
+                <a href="#" onclick="switchTab('add-doctor', this)" id="nav-add-doctor" class="nav-item flex items-center gap-4 px-4 py-2.5 rounded-xl transition-all duration-200 text-slate-400 group">
+                    <span class="w-6 flex justify-center"><i class="fas fa-user-plus text-lg"></i></span>
+                    <span class="font-medium">إضافة طبيب</span>
+                </a>
+            </div>
+
+            <div class="mb-4">
+                <p class="px-4 text-[10px] font-bold text-slate-500 mb-2 uppercase tracking-wider">الأخبار</p>
+                <a href="#" onclick="switchTab('news-list', this)" class="nav-item flex items-center gap-4 px-4 py-2.5 rounded-xl transition-all duration-200 text-slate-400 group mb-1">
+                    <span class="w-6 flex justify-center"><i class="fas fa-newspaper text-lg"></i></span>
+                    <span class="font-medium">أرشيف الأخبار</span>
+                    <span id="nav-news-count" class="mr-auto bg-slate-700 text-xs px-2 py-0.5 rounded-md text-white font-bold">0</span>
+                </a>
+                <a href="#" onclick="switchTab('add-news', this)" id="nav-add-news" class="nav-item flex items-center gap-4 px-4 py-2.5 rounded-xl transition-all duration-200 text-slate-400 group">
+                    <span class="w-6 flex justify-center"><i class="fas fa-pen-nib text-lg"></i></span>
+                    <span class="font-medium">نشر خبر</span>
+                </a>
+            </div>
+
+            <div>
+                <p class="px-4 text-[10px] font-bold text-slate-500 mb-2 uppercase tracking-wider">الإعدادات</p>
+                <a href="#" onclick="switchTab('email', this)" class="nav-item flex items-center gap-4 px-4 py-2.5 rounded-xl transition-all duration-200 text-slate-400 group mb-1">
+                    <span class="w-6 flex justify-center"><i class="fas fa-envelope text-lg"></i></span>
+                    <span class="font-medium">البريد الإلكتروني</span>
+                </a>
+                <a href="#" onclick="switchTab('admins-list', this)" class="nav-item flex items-center gap-4 px-4 py-2.5 rounded-xl transition-all duration-200 text-slate-400 group mb-1">
+                    <span class="w-6 flex justify-center"><i class="fas fa-users-cog text-lg"></i></span>
+                    <span class="font-medium">فريق العمل</span>
+                </a>
+                <a href="#" onclick="switchTab('add-admin', this)" id="nav-add-admin" class="nav-item flex items-center gap-4 px-4 py-2.5 rounded-xl transition-all duration-200 text-slate-400 group mb-1">
+                    <span class="w-6 flex justify-center"><i class="fas fa-user-shield text-lg"></i></span>
+                    <span class="font-medium">إضافة مشرف</span>
+                </a>
+                <a href="#" onclick="switchTab('profile', this)" class="nav-item flex items-center gap-4 px-4 py-2.5 rounded-xl transition-all duration-200 text-slate-400 group">
+                    <span class="w-6 flex justify-center"><i class="fas fa-id-card text-lg"></i></span>
+                    <span class="font-medium">الملف الشخصي</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="p-4 border-t border-slate-800">
+            <button onclick="logout()" class="flex items-center justify-center gap-2 w-full px-4 py-3 text-red-400 hover:text-white hover:bg-red-600/90 rounded-xl transition-all duration-200 font-medium bg-slate-800/50">
+                <i class="fas fa-sign-out-alt"></i>
+                تسجيل الخروج
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden bg-slate-50 w-full lg:mr-72 transition-all duration-300">
+        
+        <header class="bg-white/80 backdrop-blur-md h-20 flex items-center justify-between px-8 z-10 shrink-0 border-b border-gray-100 sticky top-0">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="lg:hidden text-slate-600 hover:text-blue-600 focus:outline-none transition-colors p-2 bg-white rounded-lg shadow-sm">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <div>
+                    <h1 class="text-2xl font-bold text-slate-800" id="headerTitle">لوحة المعلومات</h1>
+                    <p class="text-xs text-slate-500 mt-0.5">لوحة تحكم إدارة المستشفى</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('profile', document.querySelector('a[onclick*=\'profile\']'))">
+                    <div class="text-left hidden md:block">
+                        <p class="text-sm font-bold text-slate-700" id="headerAdminName">مدير النظام</p>
+                        <p class="text-xs text-slate-500">Super Admin</p>
+                    </div>
+                    <img src="https://i.pravatar.cc/150?u=admin_main" id="headerAdminImg" class="h-10 w-10 rounded-full border-2 border-white shadow-md object-cover">
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-x-hidden overflow-y-auto p-6 md:p-8 relative">
+            
+            <!-- 1. Dashboard -->
+            <div id="dashboard" class="tab-content fade-in space-y-8">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex items-center justify-between group cursor-pointer" onclick="switchTab('doctors-list', document.querySelector('a[onclick*=\'doctors-list\']'))">
+                        <div>
+                            <p class="text-sm text-slate-500 font-bold mb-1">إجمالي الأطباء</p>
+                            <h3 class="text-3xl font-extrabold text-slate-800" id="stat-doc-count">0</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex items-center justify-between group cursor-pointer" onclick="switchTab('news-list', document.querySelector('a[onclick*=\'news-list\']'))">
+                        <div>
+                            <p class="text-sm text-slate-500 font-bold mb-1">إجمالي الأخبار</p>
+                            <h3 class="text-3xl font-extrabold text-slate-800" id="stat-news-count">0</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl group-hover:bg-red-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex items-center justify-between group">
+                        <div>
+                            <p class="text-sm text-slate-500 font-bold mb-1">المشرفين</p>
+                            <h3 class="text-3xl font-extrabold text-slate-800" id="stat-admin-count">0</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl group-hover:bg-amber-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-users-cog"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex items-center justify-between group">
+                        <div>
+                            <p class="text-sm text-slate-500 font-bold mb-1">البريد</p>
+                            <h3 class="text-3xl font-extrabold text-slate-800">12</h3>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modern Time & Date Widget -->
+                <div class="bg-gradient-to-r from-slate-800 to-blue-900 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-blue-500 opacity-10 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
+                    
+                    <div class="flex flex-col md:flex-row justify-between items-center relative z-10 gap-6">
+                        <div class="text-center md:text-right">
+                            <p class="text-blue-300 text-sm mb-1">مرحباً بك في لوحة التحكم</p>
+                            <h2 class="text-4xl md:text-5xl font-bold tracking-tight" id="clock">00:00:00</h2>
+                            <p class="text-slate-300 mt-2 text-sm" id="date-full">جاري التحميل...</p>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="bg-white/10 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/10 text-center">
+                                <p class="text-xs text-blue-200 mb-1">التاريخ الميلادي</p>
+                                <p class="font-bold text-xl" id="date-gregorian">--</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/10 text-center">
+                                <p class="text-xs text-blue-200 mb-1">التاريخ الهجري</p>
+                                <p class="font-bold text-xl" id="date-hijri">--</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Doctors List -->
+            <div id="doctors-list" class="tab-content hidden fade-in space-y-6">
+                <div class="flex flex-col md:flex-row justify-between gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="relative flex-1">
+                        <i class="fas fa-search absolute right-4 top-3.5 text-slate-400"></i>
+                        <input type="text" id="searchDoctor" onkeyup="renderDoctors()" placeholder="ابحث عن طبيب بالاسم أو التخصص..." class="w-full pl-4 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                    </div>
+                    <button onclick="switchTab('add-doctor', document.getElementById('nav-add-doctor'))" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-blue-200 transition-transform active:scale-95">
+                        <i class="fas fa-plus"></i> إضافة طبيب جديد
+                    </button>
+                </div>
+                <div id="doctors-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <!-- Cards will be injected here -->
+                </div>
+            </div>
+
+            <!-- 3. Add Doctor -->
+            <div id="add-doctor" class="tab-content hidden fade-in">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-blue-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-l from-blue-600 to-transparent"></div>
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-user-plus text-blue-600"></i> إضافة طبيب جديد
+                        </h3>
+                    </div>
+                    <form id="addDoctorForm" onsubmit="saveDoctor(event, false)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                           <div class="space-y-2"><label class="text-sm font-bold text-slate-700">اسم الطبيب</label><input type="text" id="addDocName" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                           <div class="space-y-2"><label class="text-sm font-bold text-slate-700">التخصص</label><input type="text" id="addDocSpecialty" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                           <div class="space-y-2"><label class="text-sm font-bold text-slate-700">المؤهل العلمي</label><input type="text" id="addDocQual" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                           <div class="space-y-2"><label class="text-sm font-bold text-slate-700">سنوات الخبرة</label><input type="text" id="addDocExp" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                           <div class="space-y-2"><label class="text-sm font-bold text-slate-700">الشارة (Badge)</label><input type="text" id="addDocBadge" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                           <div class="space-y-2"><label class="text-sm font-bold text-slate-700">أيام العمل</label><input type="text" id="addDocDays" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                           <div class="md:col-span-2 space-y-2"><label class="text-sm font-bold text-slate-700">صورة الطبيب</label>
+                               <input type="file" id="addDocFile" accept="image/*" class="hidden" onchange="previewImage(this, 'addDocPreview')">
+                               <div onclick="document.getElementById('addDocFile').click()" class="w-full h-32 border-2 border-dashed border-blue-300 bg-blue-50 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:bg-blue-100 transition"><i class="fas fa-cloud-upload-alt text-xl text-blue-600 mb-2"></i><span class="text-blue-700 text-sm">رفع صورة</span><img id="addDocPreview" class="absolute inset-0 w-full h-full object-contain hidden"></div>
+                           </div>
+                           <div class="md:col-span-2 space-y-2"><label class="text-sm font-bold text-slate-700">نبذة مختصرة</label><textarea id="addDocDesc" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" rows="3"></textarea></div>
+                        </div>
+                        <div class="flex justify-end mt-8 pt-4 border-t border-slate-100"><button type="submit" class="px-8 py-2.5 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 shadow-lg">حفظ الطبيب</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 2.3 Edit Doctor (Separate, Fixed Image) -->
+            <div id="edit-doctor" class="tab-content hidden fade-in">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-blue-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-l from-blue-600 to-transparent"></div>
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-user-edit text-blue-600"></i> تعديل بيانات الطبيب
+                        </h3>
+                        <button onclick="switchTab('doctors-list', null)" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times text-xl"></i></button>
+                    </div>
+                    <form id="editDoctorForm" onsubmit="saveDoctor(event, true)">
+                        <input type="hidden" id="editDocId">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                           <div class="space-y-2"><label class="text-sm font-bold text-slate-700">اسم الطبيب</label><input type="text" id="editDocName" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                           <div class="space-y-2"><label class="text-sm font-bold text-slate-700">التخصص</label><input type="text" id="editDocSpecialty" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                           <div class="space-y-2"><label class="text-sm font-bold text-slate-700">المؤهل العلمي</label><input type="text" id="editDocQual" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                           <div class="space-y-2"><label class="text-sm font-bold text-slate-700">سنوات الخبرة</label><input type="text" id="editDocExp" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                           <div class="space-y-2"><label class="text-sm font-bold text-slate-700">الشارة (Badge)</label><input type="text" id="editDocBadge" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                           <div class="space-y-2"><label class="text-sm font-bold text-slate-700">أيام العمل</label><input type="text" id="editDocDays" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></div>
+                           
+                           <!-- Fixed Image Section -->
+                           <div class="md:col-span-2 space-y-2">
+                               <label class="text-sm font-bold text-slate-700">صورة الطبيب</label>
+                               <div class="relative w-full">
+                                   <input type="file" id="editDocFile" accept="image/*" class="hidden" onchange="previewImage(this, 'editDocPreview')">
+                                   <div onclick="document.getElementById('editDocFile').click()" class="w-full h-32 border-2 border-dashed border-blue-300 bg-blue-50 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:bg-blue-100 transition group relative overflow-hidden">
+                                       <img id="editDocPreview" class="absolute inset-0 w-full h-full object-contain z-0 bg-white">
+                                       <div class="relative z-10 flex flex-col items-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 w-full h-full justify-center">
+                                           <i class="fas fa-camera text-white text-2xl mb-1"></i>
+                                           <span class="text-white font-bold text-sm">تغيير الصورة</span>
+                                       </div>
+                                   </div>
+                               </div>
+                           </div>
+
+                           <div class="md:col-span-2 space-y-2"><label class="text-sm font-bold text-slate-700">نبذة مختصرة</label><textarea id="editDocDesc" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" rows="3"></textarea></div>
+                        </div>
+                        <div class="flex justify-end mt-8 pt-4 border-t border-slate-100"><button type="submit" class="px-8 py-2.5 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 shadow-lg">تحديث البيانات</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 4. News List -->
+            <div id="news-list" class="tab-content hidden fade-in space-y-6">
+                 <div class="flex flex-col md:flex-row justify-between gap-4 bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="relative flex-1">
+                        <i class="fas fa-search absolute right-4 top-3.5 text-slate-400"></i>
+                        <input type="text" id="searchNews" onkeyup="renderNews()" placeholder="ابحث في الأخبار..." class="w-full pl-4 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 transition-all">
+                    </div>
+                    <button onclick="switchTab('add-news', document.getElementById('nav-add-news'))" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-red-200 transition-transform active:scale-95">
+                        <i class="fas fa-plus"></i> نشر خبر جديد
+                    </button>
+                </div>
+                <div id="news-grid" class="space-y-4">
+                    <!-- News cards injected -->
+                </div>
+            </div>
+
+            <!-- 5. Add News -->
+            <div id="add-news" class="tab-content hidden fade-in">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-red-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-l from-red-600 to-transparent"></div>
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-pen-fancy text-red-600"></i> نشر خبر جديد
+                        </h3>
+                    </div>
+                    <form id="addNewsForm" onsubmit="saveNews(event, false)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2 space-y-2"><label class="text-sm font-bold text-slate-700">عنوان الخبر</label><input type="text" id="addNewsTitle" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none"></div>
+                            <div class="space-y-2"><label class="text-sm font-bold text-slate-700">التصنيف</label><select id="addNewsCategory" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none"><option>تكنولوجيا طبية</option><option>خدمة مجتمع</option><option>تثقيف صحي</option></select></div>
+                            <div class="space-y-2"><label class="text-sm font-bold text-slate-700">صورة الخبر</label><input type="file" id="addNewsFile" accept="image/*" class="hidden" onchange="previewImage(this, 'addNewsPreview')"><button type="button" onclick="document.getElementById('addNewsFile').click()" class="w-full p-3 border-2 border-dashed border-red-300 bg-red-50 text-red-700 rounded-xl hover:bg-red-100 transition"><i class="fas fa-image ml-2"></i> رفع صورة</button><img id="addNewsPreview" class="mt-2 w-full h-32 object-cover rounded-xl hidden border"></div>
+                            <div class="md:col-span-2 space-y-2"><label class="text-sm font-bold text-slate-700">ملخص الخبر</label><textarea id="addNewsSummary" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none" rows="2"></textarea></div>
+                            <div class="md:col-span-2 space-y-2"><label class="text-sm font-bold text-slate-700">المحتوى الكامل</label><textarea id="addNewsContent" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none" rows="5"></textarea></div>
+                        </div>
+                        <div class="flex justify-end mt-8 pt-4 border-t border-slate-100"><button type="submit" class="px-8 py-2.5 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 shadow-lg">نشر الخبر</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 5.2 Edit News Tab (Separate Tab) -->
+            <div id="edit-news" class="tab-content hidden fade-in">
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-red-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-l from-red-600 to-transparent"></div>
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-edit text-red-600"></i> تعديل الخبر
+                        </h3>
+                        <button onclick="switchTab('news-list', null)" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times text-xl"></i></button>
+                    </div>
+                    <form id="editNewsForm" onsubmit="saveNews(event, true)">
+                        <input type="hidden" id="editNewsId">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2 space-y-2"><label class="text-sm font-bold text-slate-700">عنوان الخبر</label><input type="text" id="editNewsTitle" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none"></div>
+                            <div class="space-y-2"><label class="text-sm font-bold text-slate-700">التصنيف</label><select id="editNewsCategory" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none"><option>تكنولوجيا طبية</option><option>خدمة مجتمع</option><option>تثقيف صحي</option></select></div>
+                            <div class="space-y-2"><label class="text-sm font-bold text-slate-700">صورة الخبر</label><input type="file" id="editNewsFile" accept="image/*" class="hidden" onchange="previewImage(this, 'editNewsPreview')"><button type="button" onclick="document.getElementById('editNewsFile').click()" class="w-full p-3 border-2 border-dashed border-red-300 bg-red-50 text-red-700 rounded-xl hover:bg-red-100 transition"><i class="fas fa-sync ml-2"></i> تغيير الصورة</button><img id="editNewsPreview" class="mt-2 w-full h-32 object-cover rounded-xl border"></div>
+                            <div class="md:col-span-2 space-y-2"><label class="text-sm font-bold text-slate-700">ملخص الخبر</label><textarea id="editNewsSummary" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none" rows="2"></textarea></div>
+                            <div class="md:col-span-2 space-y-2"><label class="text-sm font-bold text-slate-700">المحتوى الكامل</label><textarea id="editNewsContent" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-500 outline-none" rows="5"></textarea></div>
+                        </div>
+                        <div class="flex justify-end mt-8 pt-4 border-t border-slate-100"><button type="submit" class="px-8 py-2.5 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 shadow-lg">تحديث الخبر</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 6. Email -->
+            <div id="email" class="tab-content hidden fade-in max-w-4xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-green-500 to-teal-500"></div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                        <i class="fas fa-paper-plane text-green-600"></i> إرسال بريد جديد
+                    </h3>
+                    <form onsubmit="event.preventDefault(); alert('تم إرسال الرسالة بنجاح'); this.reset();">
+                        <div class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">إلى</label>
+                                <input type="email" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:outline-none" placeholder="example@email.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">الموضوع</label>
+                                <input type="text" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:outline-none" placeholder="عنوان الرسالة">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">الرسالة</label>
+                                <textarea required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:outline-none" rows="8" placeholder="اكتب محتوى الرسالة..."></textarea>
+                            </div>
+                            <div class="text-left">
+                                <button type="submit" class="bg-green-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-green-700 transition shadow-lg shadow-green-200 flex items-center gap-2 mr-auto">
+                                    <i class="fas fa-paper-plane"></i> إرسال
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 7. Admins List -->
+            <div id="admins-list" class="tab-content hidden fade-in space-y-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-800">فريق العمل</h2>
+                    <button onclick="switchTab('add-admin', document.getElementById('nav-add-admin'))" class="bg-purple-600 text-white px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:bg-purple-700 transition shadow-lg shadow-purple-200">
+                        <i class="fas fa-user-plus"></i> إضافة مشرف
+                    </button>
+                </div>
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+                    <div id="admins-grid" class="space-y-4">
+                        <!-- Admins list -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. Add Admin -->
+            <div id="add-admin" class="tab-content hidden fade-in max-w-3xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 relative overflow-hidden">
+                     <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-l from-purple-600 to-transparent"></div>
+                     <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                        <i class="fas fa-user-shield text-purple-600"></i> إضافة مشرف جديد
+                     </h3>
+                     <form id="addAdminForm" onsubmit="saveAdmin(event, false)">
+                        <div class="space-y-5">
+                            <label class="text-sm font-bold text-slate-700 block">الاسم الكامل</label>
+                            <input type="text" id="addAdminName" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="text-sm font-bold text-slate-700 block">البريد</label><input type="email" id="addAdminEmail" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none"></div>
+                                <div><label class="text-sm font-bold text-slate-700 block">الهاتف</label><input type="tel" id="addAdminPhone" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="text-sm font-bold text-slate-700 block">كلمة المرور</label><input type="password" id="addAdminPass" oninput="checkStrength(this.value, 'addStrengthBar', 'addStrengthText')" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none"></div>
+                                <div><label class="text-sm font-bold text-slate-700 block">تأكيد</label><input type="password" id="addAdminConfirm" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none"></div>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-1.5 mb-1"><div id="addStrengthBar" class="h-1.5 rounded-full w-0 bg-red-500"></div></div><p id="addStrengthText" class="text-xs text-slate-400 mb-2"></p>
+                            <label class="text-sm font-bold text-slate-700 block">الصلاحية</label>
+                            <select id="addAdminRole" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none"><option>Admin</option><option>Editor</option></select>
+                            <div class="relative w-full"><input type="file" id="addAdminFile" accept="image/*" class="hidden" onchange="previewImage(this, 'addAdminPreview')"><button type="button" onclick="document.getElementById('addAdminFile').click()" class="w-full p-3 border-2 border-dashed border-purple-300 bg-purple-50 text-purple-700 rounded-xl hover:bg-purple-100 transition"><i class="fas fa-camera mr-2"></i> رفع صورة</button><img id="addAdminPreview" class="mt-2 w-16 h-16 rounded-full hidden border-2 border-purple-200"></div>
+                            <div class="text-left pt-4"><button type="submit" class="bg-purple-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-purple-700 transition shadow-lg">حفظ</button></div>
+                        </div>
+                     </form>
+                </div>
+            </div>
+
+            <!-- 8.2 Edit Admin -->
+            <div id="edit-admin" class="tab-content hidden fade-in max-w-3xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 relative overflow-hidden">
+                     <div class="absolute top-0 right-0 w-full h-1 bg-gradient-to-l from-purple-600 to-transparent"></div>
+                     <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-edit text-purple-600"></i> تعديل بيانات المشرف
+                        </h3>
+                        <button onclick="switchTab('admins-list', null)" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times text-xl"></i></button>
+                     </div>
+                     <form id="editAdminForm" onsubmit="saveAdmin(event, true)">
+                        <input type="hidden" id="editAdminId">
+                        <div class="space-y-5">
+                            <label class="text-sm font-bold text-slate-700 block">الاسم الكامل</label>
+                            <input type="text" id="editAdminName" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="text-sm font-bold text-slate-700 block">البريد</label><input type="email" id="editAdminEmail" required class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none"></div>
+                                <div><label class="text-sm font-bold text-slate-700 block">الهاتف</label><input type="tel" id="editAdminPhone" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="text-sm font-bold text-slate-700 block">كلمة المرور (اتركها فارغة إذا لم ترد التغيير)</label><input type="password" id="editAdminPass" oninput="checkStrength(this.value, 'editStrengthBar', 'editStrengthText')" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none"></div>
+                                <div><label class="text-sm font-bold text-slate-700 block">تأكيد</label><input type="password" id="editAdminConfirm" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none"></div>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-1.5 mb-1"><div id="editStrengthBar" class="h-1.5 rounded-full w-0 bg-red-500"></div></div><p id="editStrengthText" class="text-xs text-slate-400 mb-2"></p>
+                            <label class="text-sm font-bold text-slate-700 block">الصلاحية</label>
+                            <select id="editAdminRole" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none"><option>Admin</option><option>Editor</option></select>
+                            <div class="relative w-full"><input type="file" id="editAdminFile" accept="image/*" class="hidden" onchange="previewImage(this, 'editAdminPreview')"><button type="button" onclick="document.getElementById('editAdminFile').click()" class="w-full p-3 border-2 border-dashed border-purple-300 bg-purple-50 text-purple-700 rounded-xl hover:bg-purple-100 transition"><i class="fas fa-sync mr-2"></i> تغيير الصورة</button><img id="editAdminPreview" class="mt-2 w-16 h-16 rounded-full border-2 border-purple-200 opacity-50"></div>
+                            <div class="text-left pt-4"><button type="submit" class="bg-purple-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-purple-700 transition shadow-lg">تحديث</button></div>
+                        </div>
+                     </form>
+                </div>
+            </div>
+
+            <!-- 9. Profile -->
+            <div id="profile" class="tab-content hidden fade-in">
+                <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+                     <h3 class="text-xl font-bold text-slate-800 mb-6 border-b border-slate-100 pb-4">الملف الشخصي</h3>
+                     <div class="flex flex-col items-center mb-8">
+                        <div class="relative group cursor-pointer w-28 h-28 mb-4">
+                            <img src="https://i.pravatar.cc/150?u=admin_main" id="profileImageDisplay" class="w-full h-full rounded-full object-cover border-4 border-slate-100 shadow-md">
+                            <div class="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition backdrop-blur-sm" onclick="document.getElementById('profileFile').click()">
+                                <i class="fas fa-camera text-white text-2xl"></i>
+                            </div>
+                            <input type="file" id="profileFile" class="hidden" onchange="previewImage(this, 'profileImageDisplay')">
+                        </div>
+                        <h4 class="text-2xl font-bold text-slate-800">مدير النظام</h4>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded-full mt-2">Super Admin</span>
+                     </div>
+                     <div class="space-y-5">
+                         <div class="grid md:grid-cols-2 gap-5">
+                             <input type="text" value="مدير النظام" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                             <input type="email" value="admin@ehsan.com" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                             <input type="tel" value="770000000" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                             <input type="text" value="Super Admin" disabled class="w-full p-3 bg-gray-100 border border-slate-200 rounded-xl text-gray-500 cursor-not-allowed">
+                         </div>
+                         <div class="border-t border-slate-100 pt-6 mt-6">
+                            <h4 class="text-lg font-bold text-slate-800 mb-4"><i class="fas fa-lock text-slate-400"></i> تغيير كلمة المرور</h4>
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <input type="password" placeholder="كلمة المرور الجديدة" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                                <input type="password" placeholder="تأكيد كلمة المرور" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                            </div>
+                         </div>
+                         <div class="flex justify-end pt-4">
+                            <button class="bg-slate-800 text-white px-8 py-3 rounded-xl font-bold hover:bg-slate-900 transition shadow-lg">حفظ التغييرات</button>
+                         </div>
+                     </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- Data ---
+        let doctors = [
+            { id: 1, name: 'د. معمر الجعفري', specialty: 'جراحة عامة', badge: 'استشاري', experience: '15 سنة', qualification: 'دكتوراه جراحة', workingDays: 'السبت - الخميس', description: 'متخصص في الجراحات الدقيقة.', image: 'https://i.pravatar.cc/150?u=doc1', isPinned: true, dateAdded: new Date() },
+            { id: 2, name: 'د. حامد ذمران', specialty: 'مخ وأعصاب', badge: 'استشاري', experience: '12 سنة', qualification: 'بورد ألماني', workingDays: 'الأحد - الأربعاء', description: 'خبير جراحات العمود الفقري.', image: 'https://i.pravatar.cc/150?u=doc2', isPinned: false, dateAdded: new Date() }
+        ];
+
+        let news = [
+            { id: 1, title: 'وصول جهاز رنين مغناطيسي', category: 'تكنولوجيا طبية', summary: 'وصول أحدث جهاز MRI.', fullContent: 'تفاصيل كاملة عن الجهاز...', image: 'https://placehold.co/600x400/1e40af/FFF?text=MRI', isPinned: true, dateAdded: new Date() }
+        ];
+
+        let admins = [
+            { id: 1, name: 'سارة علي', email: 'sara@ehsan.com', phone: '770000000', role: 'Editor', avatar: 'https://i.pravatar.cc/150?u=sara' },
+            { id: 2, name: 'خالد يوسف', email: 'khaled@ehsan.com', phone: '771111111', role: 'Admin', avatar: 'https://i.pravatar.cc/150?u=khaled' }
+        ];
+
+        // --- Functions ---
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            if (sidebar.classList.contains('translate-x-full')) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            
+            const titles = { 'dashboard': 'لوحة المعلومات', 'doctors-list': 'إدارة الأطباء', 'add-doctor': 'إضافة طبيب', 'edit-doctor': 'تعديل طبيب', 'news-list': 'إدارة الأخبار', 'add-news': 'نشر خبر', 'edit-news': 'تعديل خبر', 'email': 'البريد الإلكتروني', 'admins-list': 'فريق العمل', 'add-admin': 'إضافة مشرف', 'edit-admin': 'تعديل مشرف', 'profile': 'الملف الشخصي' };
+            document.getElementById('headerTitle').innerText = titles[tabId] || 'لوحة التحكم';
+
+            if(element) {
+                document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+                element.classList.add('active');
+            }
+            
+            if(tabId === 'dashboard') updateStats();
+            if(tabId === 'doctors-list') renderDoctors();
+            if(tabId === 'news-list') renderNews();
+            if(tabId === 'admins-list') renderAdmins();
+            
+            if(window.innerWidth < 1024) {
+                 document.getElementById('sidebar').classList.add('translate-x-full');
+                 document.getElementById('sidebarOverlay').classList.add('hidden');
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('stat-doc-count').innerText = doctors.length;
+            document.getElementById('stat-news-count').innerText = news.length;
+            document.getElementById('stat-admin-count').innerText = admins.length;
+            document.getElementById('nav-doc-count').innerText = doctors.length;
+            document.getElementById('nav-news-count').innerText = news.length;
+            
+            // Modern Date/Time Logic - Updated to 12h format
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleTimeString('en-US', { hour12: true, hour: 'numeric', minute: 'numeric', second: 'numeric' });
+            document.getElementById('date-gregorian').innerText = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('date-hijri').innerText = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {day: 'numeric', month: 'long', year: 'numeric'}).format(now);
+            document.getElementById('date-full').innerText = now.toDateString();
+        }
+        
+        setInterval(updateStats, 1000);
+
+        function previewImage(input, previewId) {
+            const file = input.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById(previewId);
+                    img.src = e.target.result;
+                    img.classList.remove('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // --- Doctors Logic ---
+        function renderDoctors() {
+            const container = document.getElementById('doctors-grid');
+            const search = document.getElementById('searchDoctor').value.toLowerCase();
+            container.innerHTML = '';
+            
+            const filtered = doctors.filter(d => d.name.toLowerCase().includes(search) || d.specialty.toLowerCase().includes(search))
+                                    .sort((a,b) => (a.isPinned === b.isPinned) ? 0 : a.isPinned ? -1 : 1);
+
+            filtered.forEach(doc => {
+                container.innerHTML += `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden group hover:shadow-xl transition-all relative flex flex-col">
+                        ${doc.isPinned ? '<div class="absolute top-4 left-4 bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs font-bold z-10 shadow-sm flex items-center gap-1"><i class="fas fa-thumbtack"></i> مثبت</div>' : ''}
+                        <div class="p-6 flex flex-col items-center text-center flex-1">
+                            <img src="${doc.image}" class="w-24 h-24 rounded-full object-cover border-2 border-blue-100 mb-4 shadow-sm">
+                            <h3 class="text-lg font-bold text-slate-800 mb-1">${doc.name}</h3>
+                            <span class="bg-blue-50 text-blue-600 text-[10px] px-2 py-0.5 rounded-full font-bold mb-2">${doc.badge}</span>
+                            <p class="text-blue-600 text-sm font-medium mb-1">${doc.specialty}</p>
+                            <p class="text-slate-400 text-xs mb-1">${doc.qualification}</p>
+                            <div class="flex flex-wrap justify-center gap-2 mt-2 mb-3">
+                                <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded border border-slate-200"><i class="fas fa-briefcase ml-1"></i> ${doc.experience}</span>
+                                <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded border border-slate-200"><i class="far fa-calendar-alt ml-1"></i> ${doc.workingDays}</span>
+                            </div>
+                            <p class="text-slate-500 text-xs leading-relaxed line-clamp-2 w-full border-t border-slate-50 pt-2">${doc.description}</p>
+                        </div>
+                        <div class="bg-slate-50 px-6 py-4 flex justify-between items-center border-t border-slate-100">
+                            <button onclick="togglePinDoc(${doc.id})" class="text-slate-400 hover:text-amber-500 transition-colors"><i class="fas fa-thumbtack text-lg ${doc.isPinned ? 'text-amber-500':''}"></i></button>
+                            <div class="flex gap-2">
+                                <button onclick="editDoctor(${doc.id})" class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all shadow-sm"><i class="fas fa-edit text-sm"></i></button>
+                                <button onclick="deleteDoc(${doc.id})" class="w-8 h-8 rounded-lg bg-red-100 text-red-600 flex items-center justify-center hover:bg-red-600 hover:text-white transition-all shadow-sm"><i class="fas fa-trash text-sm"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function saveDoctor(e, isEdit) {
+            e.preventDefault();
+            const prefix = isEdit ? 'edit' : 'add';
+            const id = isEdit ? document.getElementById('editDocId').value : Date.now();
+            const imgPreview = document.getElementById(prefix + 'DocPreview');
+            
+            const newDoc = {
+                id: parseInt(id),
+                name: document.getElementById(prefix + 'DocName').value,
+                specialty: document.getElementById(prefix + 'DocSpecialty').value,
+                badge: document.getElementById(prefix + 'DocBadge').value,
+                qualification: document.getElementById(prefix + 'DocQual').value,
+                experience: document.getElementById(prefix + 'DocExp').value,
+                workingDays: document.getElementById(prefix + 'DocDays').value,
+                description: document.getElementById(prefix + 'DocDesc').value,
+                image: imgPreview.src && imgPreview.src !== window.location.href ? imgPreview.src : 'https://via.placeholder.com/150',
+                isPinned: false,
+                dateAdded: new Date()
+            };
+
+            if (isEdit) {
+                const idx = doctors.findIndex(d => d.id == id);
+                newDoc.isPinned = doctors[idx].isPinned; 
+                doctors[idx] = newDoc;
+            } else {
+                doctors.push(newDoc);
+                document.getElementById('addDoctorForm').reset();
+                document.getElementById('addDocPreview').src = '';
+                document.getElementById('addDocPreview').classList.add('hidden');
+            }
+            
+            switchTab('doctors-list', document.querySelector('a[onclick*=\'doctors-list\']'));
+        }
+
+        function editDoctor(id) {
+            const doc = doctors.find(d => d.id === id);
+            document.getElementById('editDocId').value = doc.id;
+            document.getElementById('editDocName').value = doc.name;
+            document.getElementById('editDocSpecialty').value = doc.specialty;
+            document.getElementById('editDocBadge').value = doc.badge;
+            document.getElementById('editDocQual').value = doc.qualification;
+            document.getElementById('editDocExp').value = doc.experience;
+            document.getElementById('editDocDays').value = doc.workingDays;
+            document.getElementById('editDocDesc').value = doc.description;
+            document.getElementById('editDocPreview').src = doc.image;
+            document.getElementById('editDocPreview').classList.remove('hidden'); // Ensure visible
+            
+            switchTab('edit-doctor', null);
+        }
+
+        function deleteDoc(id) {
+            if(confirm('حذف؟')) {
+                doctors = doctors.filter(d => d.id !== id);
+                renderDoctors();
+                updateStats();
+            }
+        }
+        function togglePinDoc(id) {
+            const d = doctors.find(x => x.id === id);
+            if(d) d.isPinned = !d.isPinned;
+            renderDoctors();
+        }
+        function resetDoctorForm() {
+            document.getElementById('addDoctorForm').reset();
+            document.getElementById('addDocPreview').classList.add('hidden');
+            document.getElementById('addDocPreview').src = '';
+        }
+
+        // --- News Logic ---
+        function renderNews() {
+            const container = document.getElementById('news-grid');
+            const search = document.getElementById('searchNews').value.toLowerCase();
+            container.innerHTML = '';
+            
+            const filtered = news.filter(n => n.title.toLowerCase().includes(search))
+                                 .sort((a,b) => (a.isPinned === b.isPinned) ? 0 : a.isPinned ? -1 : 1);
+            
+            filtered.forEach(item => {
+                container.innerHTML += `
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col md:flex-row gap-6 hover:shadow-md transition-all group relative">
+                        ${item.isPinned ? '<div class="absolute top-4 left-4 bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs font-bold z-10 shadow-sm flex items-center gap-1"><i class="fas fa-thumbtack"></i> مثبت</div>' : ''}
+                        <div class="w-full md:w-48 h-32 rounded-xl overflow-hidden shadow-sm shrink-0">
+                            <img src="${item.image}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="flex-1 flex flex-col justify-between py-1">
+                            <div>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="bg-red-50 text-red-600 text-[10px] font-bold px-2 py-0.5 rounded-full">${item.category}</span>
+                                    <span class="text-xs text-slate-400 font-medium">${new Date(item.dateAdded).toLocaleDateString('ar-EG')}</span>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-800 mb-2 group-hover:text-red-600 transition-colors">${item.title}</h3>
+                                <p class="text-slate-600 text-sm line-clamp-2 leading-relaxed mb-3">${item.summary}</p>
+                                <div class="mt-2 p-3 bg-gray-50 rounded-lg text-xs text-gray-600 border border-gray-100">
+                                    <strong class="block mb-1 text-gray-800">المحتوى الكامل:</strong>
+                                    ${item.fullContent}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 mt-4 pt-3 border-t border-slate-50">
+                                <button onclick="togglePinNews(${item.id})" class="text-sm font-bold flex items-center gap-1 text-slate-400 hover:text-amber-500 transition-colors">
+                                    <i class="fas fa-thumbtack ${item.isPinned ? 'text-amber-500':''}"></i> 
+                                    <span class="hidden md:inline">${item.isPinned ? 'إلغاء التثبيت' : 'تثبيت في الأعلى'}</span>
+                                </button>
+                                <div class="flex-1"></div>
+                                <button onclick="editNews(${item.id})" class="text-blue-500 hover:text-blue-700 text-sm font-bold flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-blue-50 transition-colors"><i class="fas fa-edit"></i> تعديل</button>
+                                <button onclick="deleteNews(${item.id})" class="text-red-500 hover:text-red-700 text-sm font-bold flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-red-50 transition-colors"><i class="fas fa-trash-alt"></i> حذف</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function saveNews(e, isEdit) {
+            e.preventDefault();
+            const prefix = isEdit ? 'edit' : 'add';
+            const id = isEdit ? document.getElementById('editNewsId').value : Date.now();
+            const imgPreview = document.getElementById(prefix + 'NewsPreview');
+            
+            const item = {
+                id: parseInt(id),
+                title: document.getElementById(prefix + 'NewsTitle').value,
+                category: document.getElementById(prefix + 'NewsCategory').value,
+                summary: document.getElementById(prefix + 'NewsSummary').value,
+                fullContent: document.getElementById(prefix + 'NewsContent').value,
+                image: imgPreview.src && imgPreview.src !== window.location.href ? imgPreview.src : 'https://via.placeholder.com/400x300',
+                isPinned: false,
+                dateAdded: new Date()
+            };
+
+            if (isEdit) {
+                const idx = news.findIndex(n => n.id == id);
+                item.isPinned = news[idx].isPinned;
+                news[idx] = item;
+            } else {
+                news.push(item);
+                document.getElementById('addNewsForm').reset();
+                document.getElementById('addNewsPreview').src = '';
+                document.getElementById('addNewsPreview').classList.add('hidden');
+            }
+            
+            switchTab('news-list', document.querySelector('a[onclick*=\'news-list\']'));
+        }
+
+        function editNews(id) {
+            const item = news.find(n => n.id === id);
+            document.getElementById('editNewsId').value = item.id;
+            document.getElementById('editNewsTitle').value = item.title;
+            document.getElementById('editNewsCategory').value = item.category;
+            document.getElementById('editNewsSummary').value = item.summary;
+            document.getElementById('editNewsContent').value = item.fullContent;
+            document.getElementById('editNewsPreview').src = item.image;
+            document.getElementById('editNewsPreview').classList.remove('hidden');
+            
+            switchTab('edit-news', null);
+        }
+
+        function deleteNews(id) {
+            if(confirm('حذف؟')) { news = news.filter(n => n.id !== id); renderNews(); updateStats(); }
+        }
+        function togglePinNews(id) {
+            const n = news.find(x => x.id === id);
+            if(n) n.isPinned = !n.isPinned;
+            renderNews();
+        }
+        function resetNewsForm() {
+            document.getElementById('addNewsForm').reset();
+            document.getElementById('addNewsPreview').classList.add('hidden');
+            document.getElementById('addNewsPreview').src = '';
+        }
+
+        // --- Admins Logic ---
+        function renderAdmins() {
+            const container = document.getElementById('admins-grid');
+            container.innerHTML = '';
+            admins.forEach(admin => {
+                container.innerHTML += `
+                    <div class="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100 hover:border-blue-200 transition-colors group relative">
+                        <img src="${admin.avatar}" class="w-14 h-14 rounded-full object-cover border-2 border-white shadow-sm group-hover:scale-105 transition-transform">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-slate-800">${admin.name}</h4>
+                            <div class="text-xs text-slate-500 space-y-1 mt-1">
+                                <p><i class="fas fa-envelope ml-1"></i> ${admin.email}</p>
+                                <p><i class="fas fa-phone ml-1"></i> ${admin.phone || '-'}</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2 items-end">
+                            <span class="bg-white border border-slate-200 text-slate-600 text-xs px-3 py-1 rounded-full font-bold shadow-sm">${admin.role}</span>
+                            <div class="flex gap-2">
+                                <button onclick="editAdmin(${admin.id})" class="text-blue-500 hover:text-blue-700 text-xs font-bold flex items-center gap-1"><i class="fas fa-edit"></i> تعديل</button>
+                                <button onclick="deleteAdmin(${admin.id})" class="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1"><i class="fas fa-trash-alt"></i> حذف</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function saveAdmin(e, isEdit) {
+            e.preventDefault();
+            const prefix = isEdit ? 'edit' : 'add';
+            const id = isEdit ? document.getElementById('editAdminId').value : Date.now();
+            const pass = document.getElementById(prefix + 'AdminPass').value;
+            const confirm = document.getElementById(prefix + 'AdminConfirm').value;
+            
+            if(pass && pass !== confirm) return alert('كلمات المرور غير متطابقة');
+            if(!isEdit && !pass) return alert('كلمة المرور مطلوبة');
+
+            const imgPreview = document.getElementById(prefix + 'AdminPreview');
+            const newAdmin = {
+                id: parseInt(id),
+                name: document.getElementById(prefix + 'AdminName').value,
+                email: document.getElementById(prefix + 'AdminEmail').value,
+                phone: document.getElementById(prefix + 'AdminPhone').value,
+                role: document.getElementById(prefix + 'AdminRole').value,
+                avatar: imgPreview.src !== window.location.href ? imgPreview.src : 'https://via.placeholder.com/150'
+            };
+
+            if(isEdit) {
+                 const idx = admins.findIndex(a => a.id == id);
+                 admins[idx] = newAdmin;
+            } else {
+                admins.push(newAdmin);
+                document.getElementById('addAdminForm').reset();
+                document.getElementById('addAdminPreview').src = '';
+                document.getElementById('addAdminPreview').classList.add('hidden');
+                document.getElementById('addStrengthBar').style.width = '0%';
+                document.getElementById('addStrengthText').innerText = '';
+            }
+            
+            switchTab('admins-list', document.querySelector('a[onclick*=\'admins-list\']'));
+        }
+
+        function editAdmin(id) {
+            const admin = admins.find(a => a.id === id);
+            document.getElementById('editAdminId').value = admin.id;
+            document.getElementById('editAdminName').value = admin.name;
+            document.getElementById('editAdminEmail').value = admin.email;
+            document.getElementById('editAdminPhone').value = admin.phone;
+            document.getElementById('editAdminRole').value = admin.role;
+            document.getElementById('editAdminPreview').src = admin.avatar;
+            document.getElementById('editAdminPreview').classList.remove('hidden');
+            
+            switchTab('edit-admin', null);
+        }
+
+        function deleteAdmin(id) {
+            if(confirm('حذف المشرف؟')) { admins = admins.filter(a => a.id !== id); renderAdmins(); updateStats(); }
+        }
+
+        function resetAdminForm() {
+            document.getElementById('addAdminForm').reset();
+            document.getElementById('addAdminPreview').classList.add('hidden');
+            document.getElementById('addAdminPreview').src = '';
+            document.getElementById('addStrengthBar').style.width = '0%';
+            document.getElementById('addStrengthText').innerText = '';
+        }
+
+        function checkStrength(password, barId, textId) {
+            let strength = 0;
+            if (password.length > 5) strength += 30;
+            if (password.match(/[A-Z]/)) strength += 20;
+            if (password.match(/[0-9]/)) strength += 20;
+            if (password.match(/[^A-Za-z0-9]/)) strength += 30;
+
+            const bar = document.getElementById(barId);
+            const text = document.getElementById(textId);
+            bar.style.width = `${strength}%`;
+            
+            if (strength < 30) { bar.className = "h-1.5 rounded-full transition-all duration-300 w-0 bg-red-500"; text.innerText = 'ضعيفة'; }
+            else if (strength < 70) { bar.className = "h-1.5 rounded-full transition-all duration-300 w-0 bg-yellow-500"; text.innerText = 'متوسطة'; }
+            else { bar.className = "h-1.5 rounded-full transition-all duration-300 w-0 bg-green-500"; text.innerText = 'قوية'; }
+        }
+
+        function logout() { if(confirm('تسجيل الخروج؟')) location.reload(); }
+
+        // Initial Render
+        updateStats();
+    </script>
+</body>
+</html>

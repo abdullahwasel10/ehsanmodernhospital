@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Primary Meta Tags -->
+    <title>مستشفى الإحسان الحديث - خمر | خدمات طبية شاملة بأعلى المعايير</title>
+    <meta name="title" content="مستشفى الإحسان الحديث - خمر | خدمات طبية شاملة بأعلى المعايير">
+    <meta name="description" content="مستشفى الإحسان الحديث في خمر يقدم رعاية طبية متكاملة بأحدث الأجهزة وبكوادر طبية متخصصة في جراحة القلب، العظام، الأطفال والأعصاب">
+    <!-- Keywords & SEO -->
+    <meta name="keywords" content="مستشفى, عيادة, طبيب, جراحة, قلب, عظام, أطفال, أعصاب, أشعة, خمر, اليمن, حجز موعد, طوارئ, عيادات متخصصة">
+    <meta name="author" content="مستشفى الإحسان الحديث">
+    <meta name="robots" content="index, follow">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap');
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        /* Original Colors Preserved */
+        .hero-gradient {
+            background: linear-gradient(135deg, #00a166 0%, #1d4ed8 100%);
+        }
+        
+        .vision-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(245,245,245,0.9) 100%);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .vision-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .vision-icon {
+            background: linear-gradient(135deg, #1d4ed8 0%, red 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.25rem; 
+            line-height: 2.5rem;
+        }
+        
+        /* --- Modern Doctor Card CSS --- */
+        .doctor-card-modern {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid #f3f4f6;
+        }
+        
+        .doctor-card-modern:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        .doctor-img-wrapper {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .doctor-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+            transition: transform 0.5s ease;
+        }
+
+        .doctor-card-modern:hover .doctor-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .social-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(29, 78, 216, 0.8) 0%, transparent 100%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .doctor-card-modern:hover .social-overlay {
+            opacity: 1;
+        }
+
+        .social-icon {
+            background: white;
+            color: #1d4ed8;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 5px;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .doctor-card-modern:hover .social-icon {
+            transform: translateY(0);
+        }
+
+        /* --- News Card CSS --- */
+        .news-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .news-date {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(220, 38, 38, 0.9);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            backdrop-filter: blur(4px);
+        }
+
+        /* --- Commitment Section Enhancements --- */
+        .commitment-card {
+            transition: all 0.3s ease;
+            border-right: 4px solid transparent;
+        }
+        .commitment-card:hover {
+            background-color: #f8fafc;
+            border-right-color: #1d4ed8;
+            transform: translateX(-5px);
+        }
+
+        /* Modal CSS */
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+        
+        .map-container {
+            overflow: hidden;
+            padding-bottom: 56.25%;
+            position: relative;
+            height: 0;
+            border-radius: 1rem;
+        }
+        
+        .map-container iframe {
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            position: absolute;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .hidden-doctors, .hidden-news {
+            display: none;
+        }
+        
+        .section-title-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .section-title-line {
+            width: 80px;
+            height: 4px;
+            background-color: #dc2626;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Specific List Styles for Info Modal */
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+        .info-list li {
+            position: relative;
+            padding-right: 25px;
+            margin-bottom: 12px;
+            color: #4b5563;
+        }
+        .info-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: #1d4ed8;
+            position: absolute;
+            right: 0;
+            top: 2px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header/Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <div>
+                        <img src="img/logo.jpg" alt="شعار مستشفى إحسان" class="logo-img">
+                    </div>
+                    <h1 class="text-xl md:text-2xl font-bold text-red-600">Ehsan Modern Hospital</h1>
+                </div>
+                
+                <nav class="hidden lg:flex items-center space-x-6 space-x-reverse">
+                    <a href="#home" class="text-blue-700 hover:text-blue-900 font-medium transition-colors text-sm lg:text-base">الرئيسية</a>
+                    <a href="#vision" class="text-blue-700 hover:text-blue-900 font-medium transition-colors text-sm lg:text-base">الرؤية</a>
+                    <a href="#services" class="text-blue-700 hover:text-blue-900 font-medium transition-colors text-sm lg:text-base">الخدمات</a>
+                    <a href="#doctors" class="text-blue-700 hover:text-blue-900 font-medium transition-colors text-sm lg:text-base">الأطباء</a>
+                    <a href="#news" class="text-blue-700 hover:text-blue-900 font-medium transition-colors text-sm lg:text-base">الأخبار</a>
+                    <a href="#location" class="text-blue-700 hover:text-blue-900 font-medium transition-colors text-sm lg:text-base">الموقع</a>
+                    <!-- Modern Call Us Button -->
+                    <a href="#contact" class="bg-red-600 text-white px-5 py-2 lg:px-6 lg:py-2.5 rounded-full font-bold hover:bg-red-700 transition duration-300 shadow-md flex items-center transform hover:scale-105 text-sm lg:text-base">
+                        <i class="fas fa-phone-alt ml-2"></i> اتصل بنا
+                    </a>
+                </nav>
+                
+                <button class="lg:hidden text-blue-700 focus:outline-none" id="mobile-menu-button">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div class="lg:hidden hidden bg-white py-4 border-t border-gray-100" id="mobile-menu">
+                <div class="flex flex-col space-y-3 px-4">
+                    <a href="#home" class="text-blue-700 hover:text-blue-900 font-medium py-2 border-b border-gray-50">الرئيسية</a>
+                    <a href="#vision" class="text-blue-700 hover:text-blue-900 font-medium py-2 border-b border-gray-50">الرؤية</a>
+                    <a href="#services" class="text-blue-700 hover:text-blue-900 font-medium py-2 border-b border-gray-50">الخدمات</a>
+                    <a href="#doctors" class="text-blue-700 hover:text-blue-900 font-medium py-2 border-b border-gray-50">الأطباء</a>
+                    <a href="#news" class="text-blue-700 hover:text-blue-900 font-medium py-2 border-b border-gray-50">الأخبار</a>
+                    <a href="#location" class="text-blue-700 hover:text-blue-900 font-medium py-2 border-b border-gray-50">الموقع</a>
+                    <a href="#contact" class="bg-red-600 text-white px-4 py-3 rounded-lg text-center font-bold mt-2 hover:bg-red-700 transition">
+                        <i class="fas fa-phone-alt ml-2"></i> اتصل بنا
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white py-16 md:py-24">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0 text-center md:text-right">
+                <h1 class="text-3xl md:text-5xl font-bold mb-4 leading-tight">صحتك هي أولويتنا</h1>
+                <p class="text-lg md:text-xl mb-8 leading-relaxed opacity-95">مستشفى الاحسان الحديث بخمر منشأة طبية راقيه تسعى الى تقديم جميع الخدمات الطبية والعلاجية باجهزة حديثة وبكوادر متخصصة.</p>
+                <!-- Updated Buttons with GAP -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#contact" class="bg-white text-red-600 px-8 py-3.5 rounded-lg font-bold text-center hover:bg-gray-100 transition duration-300 shadow-lg transform hover:-translate-y-1">حجز موعد</a>
+                    <a href="#services" class="border-2 border-white px-8 py-3.5 rounded-lg font-bold text-center hover:bg-white hover:text-blue-800 transition duration-300 transform hover:-translate-y-1">خدماتنا</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center w-full mt-8 md:mt-0">
+                <img src="img/eh.jpg" alt="مستشفى الإحسان الحديث" class="rounded-lg shadow-xl w-full max-w-lg h-auto border-4 border-white/20">
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section (Expanded Commitment) -->
+    <section id="vision" class="py-12 md:py-16 bg-gradient-to-b from-blue-50 to-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-800 mb-3">رؤيتنا و قيمنا</h2>
+                <div class="section-title-line"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">نسعى لتحقيق التميز في تقديم الرعاية الصحية الشاملة وفق أعلى المعايير العالمية</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-16">
+                <div class="vision-card p-8 text-center md:text-right">
+                    <div class="vision-icon text-4xl mb-4 flex justify-center md:justify-start">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">رؤيتنا</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        أن نكون الوجهة الأولى للرعاية الصحية في المنطقة من خلال تقديم خدمات طبية متكاملة بمعايير عالمية، مع التركيز على الابتكار.
+                    </p>
+                </div>
+                
+                <div class="vision-card p-8 text-center md:text-right">
+                    <div class="vision-icon text-4xl mb-4 flex justify-center md:justify-start">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">رسالتنا</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        تقديم رعاية صحية شاملة ومتميزة للمرضى من خلال كوادر طبية مؤهلة وتقنيات حديثة، مع الحفاظ على القيم الأخلاقية.
+                    </p>
+                </div>
+                
+                <div class="vision-card p-8 text-center md:text-right">
+                    <div class="vision-icon text-4xl mb-4 flex justify-center md:justify-start">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-800 mb-3">قيمنا</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        الجودة - الشفافية - الإحترافية - الإبتكار - العمل الجماعي - المسؤولية المجتمعية - رعاية المريض أولاً.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Expanded Commitment Section -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="flex flex-col lg:flex-row">
+                    <div class="lg:w-1/3 relative h-64 lg:h-auto">
+                        <div class="absolute inset-0 bg-blue-900 opacity-20 z-10"></div>
+                        <img src="logo.png" alt="رؤية مستشفى الإحسان" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 right-0 left-0 p-6 z-20 bg-gradient-to-t from-blue-900 to-transparent">
+                            <h3 class="text-2xl font-bold text-white mb-2">رعايتكم أمانة</h3>
+                            <p class="text-blue-100 text-sm">نحن هنا لأجلكم في كل وقت</p>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-2/3 p-6 md:p-8 lg:p-12">
+                        <div class="flex items-center mb-6">
+                            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-600 ml-4 shrink-0">
+                                <i class="fas fa-hand-holding-heart text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl md:text-3xl font-bold text-blue-800">التزامنا تجاه المرضى</h3>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-8 text-lg leading-relaxed">
+                            نلتزم في مستشفى الإحسان الحديث بتقديم رعاية صحية آمنة وفعالة تركز على المريض، من خلال منظومة متكاملة من القيم والخدمات:
+                        </p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+                            <div class="commitment-card flex items-start p-3 rounded-lg bg-gray-50">
+                                <div class="bg-white p-2.5 rounded-full shadow-sm ml-3 text-blue-600 shrink-0">
+                                    <i class="fas fa-microscope text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">أحدث التقنيات</h4>
+                                    <p class="text-sm text-gray-600">توفير أحدث الأجهزة التشخيصية والعلاجية العالمية.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="commitment-card flex items-start p-3 rounded-lg bg-gray-50">
+                                <div class="bg-white p-2.5 rounded-full shadow-sm ml-3 text-blue-600 shrink-0">
+                                    <i class="fas fa-user-md text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">كوادر مؤهلة</h4>
+                                    <p class="text-sm text-gray-600">نخبة من الاستشاريين والأخصائيين ذوي الخبرة.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="commitment-card flex items-start p-3 rounded-lg bg-gray-50">
+                                <div class="bg-white p-2.5 rounded-full shadow-sm ml-3 text-blue-600 shrink-0">
+                                    <i class="fas fa-shield-alt text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">الجودة والسلامة</h4>
+                                    <p class="text-sm text-gray-600">تطبيق صارم لمعايير مكافحة العدوى والسلامة.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="commitment-card flex items-start p-3 rounded-lg bg-gray-50">
+                                <div class="bg-white p-2.5 rounded-full shadow-sm ml-3 text-blue-600 shrink-0">
+                                    <i class="fas fa-heart text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">رعاية إنسانية</h4>
+                                    <p class="text-sm text-gray-600">معاملة المرضى بكل احترام وتقدير وتعاطف.</p>
+                                </div>
+                            </div>
+
+                            <div class="commitment-card flex items-start p-3 rounded-lg bg-gray-50">
+                                <div class="bg-white p-2.5 rounded-full shadow-sm ml-3 text-blue-600 shrink-0">
+                                    <i class="fas fa-clock text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">خدمة 24/7</h4>
+                                    <p class="text-sm text-gray-600">جاهزية تامة للطوارئ واستقبال الحالات على مدار الساعة.</p>
+                                </div>
+                            </div>
+
+                            <div class="commitment-card flex items-start p-3 rounded-lg bg-gray-50">
+                                <div class="bg-white p-2.5 rounded-full shadow-sm ml-3 text-blue-600 shrink-0">
+                                    <i class="fas fa-file-medical text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">ملف طبي إلكتروني</h4>
+                                    <p class="text-sm text-gray-600">حفظ دقيق لبيانات المرضى لضمان متابعة صحية سليمة.</p>
+                                </div>
+                            </div>
+
+                            <div class="commitment-card flex items-start p-3 rounded-lg bg-gray-50">
+                                <div class="bg-white p-2.5 rounded-full shadow-sm ml-3 text-blue-600 shrink-0">
+                                    <i class="fas fa-money-bill-wave text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">شفافية الأسعار</h4>
+                                    <p class="text-sm text-gray-600">أسعار واضحة ومناسبة دون أي تكاليف خفية.</p>
+                                </div>
+                            </div>
+
+                            <div class="commitment-card flex items-start p-3 rounded-lg bg-gray-50">
+                                <div class="bg-white p-2.5 rounded-full shadow-sm ml-3 text-blue-600 shrink-0">
+                                    <i class="fas fa-comments text-lg"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">دعم نفسي</h4>
+                                    <p class="text-sm text-gray-600">نهتم بالجانب النفسي للمريض كجزء أساسي من العلاج.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-12 md:py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-800 mb-3">خدماتنا الطبية</h2>
+                <div class="section-title-line"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">نقدم مجموعة واسعة من الخدمات الطبية المتخصصة لتلبية جميع احتياجاتك الصحية.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-red-600 mb-4">
+                        <i class="fas fa-heartbeat text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-800">أمراض القلب</h3>
+                    <p class="text-gray-600">رعاية قلبية شاملة مع أدوات تشخيص متقدمة وخيارات علاج لجميع الحالات القلبية.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-red-600 mb-4">
+                        <i class="fas fa-bone text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-800">جراحة العظام</h3>
+                    <p class="text-gray-600">رعاية متخصصة للعظام والمفاصل والعضلات مع خيارات علاج جراحية وغير جراحية.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-red-600 mb-4">
+                        <i class="fas fa-baby text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-800">طب الأطفال</h3>
+                    <p class="text-gray-600">رعاية صحية متعاطفة للرضع والأطفال والمراهقين مع خدمات طب أطفال متخصصة.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-red-600 mb-4">
+                        <i class="fas fa-x-ray text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-800">الأشعة</h3>
+                    <p class="text-gray-600">خدمات تصوير متقدمة تشمل الأشعة السينية والتصوير المقطعي والموجات فوق الصوتية.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-red-600 mb-4">
+                        <i class="fas fa-procedures text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-800">العناية المركزة</h3>
+                    <p class="text-gray-600">وحدات عناية مركزة مجهزة بأحدث الأجهزة للمرضى ذوي الحالات الحرجة.</p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-red-600 mb-4">
+                        <i class="fas fa-baby-carriage text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-800">النساء والتوليد</h3>
+                    <p class="text-gray-600">رعاية الحمل، الولادة، متابعة ما بعد الولادة وعلاج أمراض النساء.</p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-red-600 mb-4">
+                        <i class="fas fa-flask text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-800">المختبر الطبي</h3>
+                    <p class="text-gray-600">تحاليل الدم، البول، الكيمياء الحيوية والتحاليل المتخصصة.</p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-red-600 mb-4">
+                        <i class="fas fa-pills text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-800">الصيدلية</h3>
+                    <p class="text-gray-600">توفير جميع الأدوية والمستلزمات الطبية تحت إشراف صيادلة متخصصين.</p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-red-600 mb-4">
+                        <i class="fas fa-ambulance text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-800">قسم الطوارئ</h3>
+                    <p class="text-gray-600">خدمات طوارئ على مدار 24 ساعة مع فريق طبي متخصص للحالات الحرجة.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-red-600 mb-4">
+                        <i class="fas fa-stethoscope text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-800">الطب الباطني</h3>
+                    <p class="text-gray-600">تشخيص وعلاج الأمراض الداخلية مثل السكري، الضغط، أمراض الجهاز الهضمي والكلى.</p>
+                </div>
+
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+                    <div class="text-red-600 mb-4">
+                        <i class="fas fa-cut text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-blue-800">الجراحة العامة</h3>
+                    <p class="text-gray-600">عمليات الزائدة، المرارة، الفتاق، والعمليات الجراحية الطارئة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section id="doctors" class="py-12 md:py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-800 mb-3">أطباؤنا المتخصصون</h2>
+                <div class="section-title-line"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">تعرف على فريقنا من الأطباء المؤهلين تأهيلاً عالياً وذوي الخبرة.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8" id="doctorsContainer">
+                <!-- Doctor 1 -->
+                <div class="doctor-card-modern group">
+                    <div class="doctor-img-wrapper">
+                        <img src="img/doctors/111.jpg" alt="د. معمر الجعفري">
+                        <div class="social-overlay">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon" style="transition-delay: 0.1s"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-blue-800 mb-1">د. معمر الجعفري </h3>
+                        <p class="text-red-600 font-medium mb-3 text-sm">إستشاري الجراحة العامة</p>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">متخصص في إجراء العمليات الجراحية وعلاج الحالات التي تتطلب تدخل جراحي.</p>
+                        <div class="flex justify-center space-x-2 space-x-reverse">
+                            <span class="bg-blue-50 text-blue-800 px-2 py-1 rounded text-xs">جراحة عامة</span>
+                            <span class="bg-red-50 text-red-800 px-2 py-1 rounded text-xs">أورام</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Doctor 2 -->
+                <div class="doctor-card-modern group">
+                    <div class="doctor-img-wrapper">
+                        <img src="img/doctors/333.jpg" alt="د. حامد ذمران">
+                        <div class="social-overlay">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-blue-800 mb-1">د. حامد ذمران </h3>
+                        <p class="text-red-600 font-medium mb-3 text-sm">إستشاري جراحة المخ والأعصاب</p>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">خبير في علاج الاضطرابات العصبية والتهابات الأعصاب وعلاج أمراض المخ.</p>
+                        <div class="flex justify-center space-x-2 space-x-reverse">
+                            <span class="bg-blue-50 text-blue-800 px-2 py-1 rounded text-xs">مخ وأعصاب</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Doctor 3 -->
+                <div class="doctor-card-modern group">
+                    <div class="doctor-img-wrapper">
+                        <img src="img/doctors/222.jpg" alt="د. معين حنش">
+                        <div class="social-overlay">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon" style="transition-delay: 0.1s"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-blue-800 mb-1">د. معين حنش </h3>
+                        <p class="text-red-600 font-medium mb-3 text-sm">أخصائي أطفال </p>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">متخصص في تشخيص أمراض الأطفال الوراثية وعلاج التشوهات الخلقية.</p>
+                        <div class="flex justify-center space-x-2 space-x-reverse">
+                            <span class="bg-blue-50 text-blue-800 px-2 py-1 rounded text-xs">طب أطفال</span>
+                            <span class="bg-red-50 text-red-800 px-2 py-1 rounded text-xs">حديثي ولادة</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Doctor 4 -->
+                <div class="doctor-card-modern group">
+                    <div class="doctor-img-wrapper">
+                        <img src="img/doctors/444.jpg" alt="د. وديع الروني">
+                        <div class="social-overlay">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold text-blue-800 mb-1">د. وديع الروني</h3>
+                        <p class="text-red-600 font-medium mb-3 text-sm">أخصائي أول جراحة العظام</p>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">متخصص في استبدال المفاصل وتركيب المفاصل الصناعية وعلاج خشونة الركبة.</p>
+                        <div class="flex justify-center space-x-2 space-x-reverse">
+                            <span class="bg-blue-50 text-blue-800 px-2 py-1 rounded text-xs">عظام</span>
+                            <span class="bg-red-50 text-red-800 px-2 py-1 rounded text-xs">مفاصل</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button id="showAllDoctors" class="inline-flex items-center justify-center bg-blue-700 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-800 transition duration-300 shadow-md">
+                    <span>عرض المزيد من الأطباء</span> <i class="fas fa-arrow-down mr-2 transition-transform duration-300"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News Section (Updated) -->
+    <section id="news" class="py-12 md:py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-800 mb-3">أحدث الأخبار</h2>
+                <div class="section-title-line"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">تابع آخر الأنشطة والفعاليات في مستشفى الإحسان</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8" id="newsContainer">
+                <!-- News Card 1 -->
+                <article class="news-card group h-full flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516574187841-69301976e499?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="جهاز جديد" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="news-date">
+                            <span class="block text-lg font-bold">15</span>
+                            <span class="block text-xs">أكتوبر</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-blue-600 text-xs font-bold mb-2">تكنولوجيا طبية</span>
+                        <h3 class="text-lg font-bold text-blue-900 mb-3 group-hover:text-red-600 transition-colors">وصول أحدث جهاز رنين مغناطيسي</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-3 flex-grow news-summary">
+                            نعلن عن وصول أحدث جهاز رنين مغناطيسي بدقة عالية لخدمة المرضى بشكل أفضل وأسرع، ضمن خطة التطوير الشاملة للمستشفى.
+                        </p>
+                        <p class="hidden full-content">
+                            نعلن عن وصول أحدث جهاز رنين مغناطيسي (MRI) بدقة عالية لخدمة المرضى بشكل أفضل وأسرع، ضمن خطة التطوير الشاملة للمستشفى. يتميز الجهاز الجديد بسرعة الفحص ودقة النتائج، مما يساعد الأطباء في تشخيص الحالات المعقدة بدقة متناهية. كما يوفر الجهاز تجربة أكثر راحة للمريض بفضل تصميمه الواسع وتقنيات تقليل الضوضاء.
+                        </p>
+                        <button class="text-blue-700 font-bold text-sm hover:text-red-600 flex items-center mt-auto read-more-btn">
+                            اقرأ المزيد <i class="fas fa-arrow-left mr-2 text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- News Card 2 -->
+                <article class="news-card group h-full flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2187d8001b9a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="مخيم طبي" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="news-date">
+                            <span class="block text-lg font-bold">02</span>
+                            <span class="block text-xs">نوفمبر</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-blue-600 text-xs font-bold mb-2">خدمة مجتمع</span>
+                        <h3 class="text-lg font-bold text-blue-900 mb-3 group-hover:text-red-600 transition-colors">نجاح المخيم الطبي المجاني للعيون</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-3 flex-grow news-summary">
+                            اختتم المستشفى المخيم الطبي المجاني لأمراض العيون، حيث تم إجراء الفحوصات لأكثر من 500 حالة وإجراء 50 عملية جراحية.
+                        </p>
+                        <p class="hidden full-content">
+                            اختتم المستشفى المخيم الطبي المجاني لأمراض العيون، والذي استمر لمدة أسبوع كامل. تم خلال المخيم استقبال أكثر من 500 حالة مرضية وإجراء الفحوصات اللازمة لهم. كما تم إجراء 50 عملية جراحية لإزالة المياه البيضاء وزراعة العدسات مجاناً للفئات الأشد احتياجاً، وذلك انطلاقاً من مسؤوليتنا المجتمعية وحرصنا على تقديم الرعاية الصحية للجميع.
+                        </p>
+                        <button class="text-blue-700 font-bold text-sm hover:text-red-600 flex items-center mt-auto read-more-btn">
+                            اقرأ المزيد <i class="fas fa-arrow-left mr-2 text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- News Card 3 -->
+                <article class="news-card group h-full flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="نصائح طبية" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="news-date">
+                            <span class="block text-lg font-bold">10</span>
+                            <span class="block text-xs">ديسمبر</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <span class="text-blue-600 text-xs font-bold mb-2">تثقيف صحي</span>
+                        <h3 class="text-lg font-bold text-blue-900 mb-3 group-hover:text-red-600 transition-colors">نصائح هامة لمرضى السكري</h3>
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-3 flex-grow news-summary">
+                            مجموعة من الإرشادات الطبية الهامة لمرضى السكري للحفاظ على صحتهم وتجنب المضاعفات خلال فصل الشتاء.
+                        </p>
+                        <p class="hidden full-content">
+                            مع دخول فصل الشتاء، يقدم قسم الباطنة والسكري في مستشفى الإحسان مجموعة من الإرشادات الهامة لمرضى السكري. تشمل النصائح ضرورة الحفاظ على تدفئة الأطراف، ومراقبة مستويات السكر بانتظام حيث قد تتأثر بقلة الحركة في البرد. كما نناشد المرضى بالالتزام بالنظام الغذائي الصحي وممارسة الرياضة الخفيفة داخل المنزل، ومراجعة الطبيب فور ظهور أي أعراض غير معتادة.
+                        </p>
+                        <button class="text-blue-700 font-bold text-sm hover:text-red-600 flex items-center mt-auto read-more-btn">
+                            اقرأ المزيد <i class="fas fa-arrow-left mr-2 text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button id="showAllNewsBtn" class="inline-flex items-center justify-center bg-blue-700 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-800 transition duration-300 shadow-md">
+                    <span>عرض كل الأخبار</span> <i class="fas fa-arrow-down mr-2 transition-transform duration-300"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Modal -->
+    <div id="newsModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 hidden modal opacity-0 backdrop-blur-sm px-4">
+        <div class="bg-white rounded-2xl w-full max-w-3xl shadow-2xl overflow-hidden modal-content relative max-h-[90vh] flex flex-col">
+            <button id="closeModal" class="absolute top-4 left-4 bg-white/80 hover:bg-white text-gray-800 rounded-full p-2 w-10 h-10 flex items-center justify-center shadow-md transition z-10">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            <div class="h-64 sm:h-80 w-full relative shrink-0">
+                <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                <div class="absolute bottom-6 right-6 text-white">
+                    <span id="modalCategory" class="bg-red-600 px-3 py-1 rounded-full text-xs font-bold mb-2 inline-block"></span>
+                    <h3 id="modalTitle" class="text-2xl sm:text-3xl font-bold leading-tight"></h3>
+                </div>
+            </div>
+            <div class="p-8 overflow-y-auto">
+                <div class="flex items-center text-gray-500 text-sm mb-6 border-b border-gray-100 pb-4">
+                    <i class="far fa-calendar-alt ml-2 text-blue-600"></i>
+                    <span id="modalDate"></span>
+                </div>
+                <div id="modalContent" class="text-gray-700 leading-relaxed text-lg space-y-4">
+                    <!-- Content will be injected here -->
+                </div>
+            </div>
+            <div class="p-6 bg-gray-50 border-t border-gray-100 flex justify-end">
+                <button class="bg-blue-700 text-white px-6 py-2 rounded-lg hover:bg-blue-800 transition" onclick="document.getElementById('newsModal').classList.add('hidden')">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generic Info Modal (For Footer Links) -->
+    <div id="infoModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 hidden modal opacity-0 backdrop-blur-sm px-4">
+        <div class="bg-white rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden modal-content relative max-h-[90vh] flex flex-col">
+            <div class="bg-blue-900 p-6 flex justify-between items-center text-white">
+                <h3 id="infoModalTitle" class="text-xl font-bold"></h3>
+                <button onclick="closeInfoModal()" class="text-white hover:text-red-400 transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-8 overflow-y-auto">
+                <div id="infoModalContent" class="text-gray-700 leading-relaxed space-y-4">
+                    <!-- Content -->
+                </div>
+            </div>
+            <div class="p-6 bg-gray-50 border-t border-gray-100 flex justify-end">
+                <button class="bg-gray-200 text-gray-800 px-6 py-2 rounded-lg hover:bg-gray-300 transition" onclick="closeInfoModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Location Section (Unchanged) -->
+    <section id="location" class="py-12 md:py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-800 mb-3">موقعنا</h2>
+                <div class="w-20 h-1 bg-red-600 mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">يمكنك زيارتنا إلى مستشفى الأحسان الحديث عبر الموقع الموضح أدناه.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-8">
+                <div class="lg:w-1/2">
+                    <div class="map-container rounded-lg shadow-lg bg-white">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3685.6736502137555!2d43.965136925046835!3d15.987582284680162!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1601253b42174a01%3A0xeff8ae5563bb1e77!2z2YXYs9iq2LTZgdmJINin2YTYpdit2LPYp9mGINin2YTYrdiv2YrYqw!5e1!3m2!1sar!2s!4v1746699536320!5m2!1sar!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-white p-8 rounded-lg shadow-md h-full">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-4">Ehsan Hospital</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="text-red-600 mr-4 mt-1 bg-red-50 p-2 rounded">
+                                    <i class="fas fa-map-marker-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 text-lg">العنوان</h4>
+                                    <p class="text-gray-600">خمر - سوق القات - خط صنعاء صعدة </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="text-red-600 mr-4 mt-1 bg-red-50 p-2 rounded">
+                                    <i class="fas fa-phone-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 text-lg">الهاتف</h4>
+                                    <p class="text-gray-600 text-lg font-bold dir-ltr text-right"><a href="tel:00967777617617" class="hover:text-blue-700 transition">777617617</a></p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="text-red-600 mr-4 mt-1 bg-red-50 p-2 rounded">
+                                    <i class="fas fa-envelope text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 text-lg">البريد الإلكتروني</h4>
+                                    <p class="text-gray-600"><a href="mailto:ehsanhosp2020@yahoo" class="hover:text-blue-700 transition">ehsanhosp2020@yahoo.com</a></p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="text-red-600 mr-4 mt-1 bg-red-50 p-2 rounded">
+                                    <i class="fas fa-clock text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 text-lg">ساعات العمل</h4>
+                                    <p class="text-green-600 font-bold">طوارئ 24 ساعة</p>
+                                    <p class="text-gray-600">العيادات: 8 صباحاً - 10 مساءً</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section (Unchanged) -->
+    <section id="contact" class="py-12 md:py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-blue-800 mb-3">اتصل بنا</h2>
+                <div class="w-20 h-1 bg-red-600 mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">تواصل مع فريقنا لحجز المواعيد أو الاستفسارات أو خدمات الطوارئ.</p>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-8">
+                <div class="lg:w-1/2">
+                    <div class="bg-gray-50 p-8 rounded-lg shadow-md h-full">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-6">أرسل لنا رسالة</h3>
+                        
+                        <form id="contactForm" class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">اسمك</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                            </div>
+                            
+                            <div>
+                                <label for="phone" class="block text-gray-700 font-medium mb-2">رقم الهاتف</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                            </div>
+                            
+                            <div>
+                                <label for="department" class="block text-gray-700 font-medium mb-2">القسم</label>
+                                <select id="department" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                                    <option value="">اختر القسم</option>
+                                    <option value="cardiology">أمراض القلب</option>
+                                    <option value="X-Ray">الأشعة</option>
+                                    <option value="orthopedics">جراحة العظام</option>
+                                    <option value="pediatrics">طب الأطفال</option>
+                                    <option value="general">استفسار عام</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-gray-700 font-medium mb-2">رسالتك</label>
+                                <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"></textarea>
+                            </div>
+                            
+                            <button type="button" id="whatsappBtn" class="w-full whatsapp-btn text-white py-3 px-4 rounded-lg font-semibold flex items-center justify-center shadow-md hover:shadow-lg transform transition hover:-translate-y-1">
+                                <i class="fab fa-whatsapp mr-2 text-xl"></i> إرسال عبر واتساب
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <div class="bg-white p-8 rounded-lg shadow-md h-full">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-6">الاتصال في حالات الطوارئ</h3>
+                        
+                        <div class="bg-red-50 border-l-4 border-red-500 p-4 mb-6">
+                            <div class="flex">
+                                <div class="flex-shrink-0 text-red-500">
+                                    <i class="fas fa-exclamation-circle text-xl"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="text-sm text-red-700 font-bold">
+                                        في حالات الطوارئ المهددة للحياة، يرجى الاتصال برقم الطوارئ لدينا على الفور أو التوجه إلى أقرب قسم طوارئ.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center bg-gray-50 p-4 rounded-lg hover:shadow-md transition">
+                                <div class="bg-red-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-ambulance text-red-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">رقم الطوارئ</h4>
+                                    <p class="text-red-600 text-lg font-bold dir-ltr text-right"><a href="tel:00967777617617">777 617 617</a></p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center bg-gray-50 p-4 rounded-lg hover:shadow-md transition">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-calendar-check text-blue-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">حجز المواعيد</h4>
+                                    <p class="text-blue-700 text-lg font-bold dir-ltr text-right"><a href="tel:00967711617617">711 617 617</a></p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center bg-gray-50 p-4 rounded-lg hover:shadow-md transition">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-info-circle text-blue-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">العلاقات العامة</h4>
+                                    <p class="text-blue-700 text-lg font-bold dir-ltr text-right"><a href="tel:00967780617617">780 617 617</a></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 pt-6 border-t border-gray-100">
+                            <h4 class="font-bold text-gray-800 mb-4 text-center">تابعنا على وسائل التواصل</h4>
+                            <div class="flex justify-center space-x-4 space-x-reverse">
+                                <a href="https://www.facebook.com/AlIhsanModernHospital2023/" class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 hover:scale-110 transition duration-300 shadow-md">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="https://www.instagram.com/ehsan_modern_hospital/" class="bg-pink-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-pink-700 hover:scale-110 transition duration-300 shadow-md">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Updated with Patient Guide) -->
+    <footer class="bg-blue-900 text-white pt-16 pb-8 border-t-4 border-red-600">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Column 1: About -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 relative pb-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-10 after:h-1 after:bg-red-600">عن المستشفى</h3>
+                    <p class="text-blue-100 text-sm leading-7 mb-4 text-justify">
+                        مستشفى الإحسان الحديث، صرح طبي متكامل في خمر، يهدف لتقديم رعاية صحية متميزة بأحدث التقنيات وأفضل الكوادر الطبية لخدمة مجتمعنا.
+                    </p>
+                    <img src="img/logo.jpg" alt="Logo" class="h-12 w-auto bg-white rounded p-1">
+                </div>
+                
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 relative pb-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-10 after:h-1 after:bg-red-600">روابط سريعة</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#home" class="text-blue-200 hover:text-white hover:mr-2 transition-all block border-b border-blue-800 pb-2">الرئيسية</a></li>
+                        <li><a href="#doctors" class="text-blue-200 hover:text-white hover:mr-2 transition-all block border-b border-blue-800 pb-2">الأطباء</a></li>
+                        <li><a href="#services" class="text-blue-200 hover:text-white hover:mr-2 transition-all block border-b border-blue-800 pb-2">الخدمات</a></li>
+                        <li><a href="#news" class="text-blue-200 hover:text-white hover:mr-2 transition-all block border-b border-blue-800 pb-2">آخر الأخبار</a></li>
+                        <li><a href="#contact" class="text-blue-200 hover:text-white hover:mr-2 transition-all block">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3: Contact Info -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 relative pb-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-10 after:h-1 after:bg-red-600">تواصل معنا</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-red-500 ml-3 mt-1"></i>
+                            <span class="text-blue-100">خمر - سوق القات - خط صنعاء صعدة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone-alt text-red-500 ml-3 mt-1"></i>
+                            <span class="text-blue-100 dir-ltr text-right">777 617 617</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-red-500 ml-3 mt-1"></i>
+                            <span class="text-blue-100">ehsanhosp2020@yahoo.com</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-clock text-red-500 ml-3 mt-1"></i>
+                            <span class="text-blue-100">طوارئ 24 ساعة طوال أيام الأسبوع</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Column 4: Patient Guide (Updated Links) -->
+                <div>
+                    <h3 class="text-xl font-bold mb-6 relative pb-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-10 after:h-1 after:bg-red-600">دليل المريض</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="javascript:void(0)" onclick="openInfoModal('visiting')" class="flex items-center text-blue-200 hover:text-white transition-all group">
+                            <i class="fas fa-angle-left ml-2 text-red-500 group-hover:-translate-x-1 transition-transform"></i>
+                            مواعيد الزيارة
+                        </a></li>
+                        <li><a href="javascript:void(0)" onclick="openInfoModal('admission')" class="flex items-center text-blue-200 hover:text-white transition-all group">
+                            <i class="fas fa-angle-left ml-2 text-red-500 group-hover:-translate-x-1 transition-transform"></i>
+                            إجراءات الدخول والخروج
+                        </a></li>
+                        <li><a href="javascript:void(0)" onclick="openInfoModal('rights')" class="flex items-center text-blue-200 hover:text-white transition-all group">
+                            <i class="fas fa-angle-left ml-2 text-red-500 group-hover:-translate-x-1 transition-transform"></i>
+                            حقوق وواجبات المرضى
+                        </a></li>
+                        <li><a href="javascript:void(0)" onclick="openInfoModal('insurance')" class="flex items-center text-blue-200 hover:text-white transition-all group">
+                            <i class="fas fa-angle-left ml-2 text-red-500 group-hover:-translate-x-1 transition-transform"></i>
+                            شركات التأمين
+                        </a></li>
+                        <li><a href="javascript:void(0)" onclick="openInfoModal('faq')" class="flex items-center text-blue-200 hover:text-white transition-all group">
+                            <i class="fas fa-angle-left ml-2 text-red-500 group-hover:-translate-x-1 transition-transform"></i>
+                            الأسئلة الشائعة
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-blue-300">
+                <p>&copy; 2025 مستشفى الإحسان الحديث. جميع الحقوق محفوظة.</p>
+                <div class="mt-4 md:mt-0 space-x-4 space-x-reverse">
+                    <a href="javascript:void(0)" onclick="openInfoModal('privacy')" class="hover:text-white transition">سياسة الخصوصية</a>
+                    <span class="text-blue-700">|</span>
+                    <a href="javascript:void(0)" onclick="openInfoModal('terms')" class="hover:text-white transition">الشروط والأحكام</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="fixed bottom-6 right-6 z-50 group">
+        <a href="https://wa.me/967770904743" class="whatsapp-btn text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center transform hover:scale-110 transition duration-300 relative">
+            <i class="fab fa-whatsapp text-3xl"></i>
+            <span class="absolute right-16 bg-gray-800 text-white text-xs px-3 py-1 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition duration-300">تواصل معنا</span>
+        </a>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // WhatsApp contact form functionality
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const contactForm = document.getElementById('contactForm');
+        
+        whatsappBtn.addEventListener('click', () => {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const department = document.getElementById('department').value;
+            const message = document.getElementById('message').value;
+            
+            if (!name || !phone) {
+                alert('Please fill in your name and phone number');
+                return;
+            }
+            
+            let whatsappMessage = `Hello Ehsan Hospital,\n\nMy name is ${name}.`;
+            whatsappMessage += `\nPhone: ${phone}`;
+            
+            if (department) {
+                whatsappMessage += `\nDepartment: ${department}`;
+            }
+            
+            if (message) {
+                whatsappMessage += `\n\nMessage: ${message}`;
+            }
+            
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            window.open(`https://wa.me/967770904743?text=${encodedMessage}`, '_blank');
+        });
+        
+        // --- DOCTORS SHOW MORE/LESS FUNCTIONALITY ---
+        const showAllDoctorsBtn = document.getElementById('showAllDoctors');
+        const doctorsContainer = document.getElementById('doctorsContainer');
+        let doctorsShown = false;
+        
+        const additionalDoctors = [
+            {
+                name: "د. حامد العسلي",
+                specialty: "أستشاري القلب والباطنة",
+                description: " متخصص في الأمراض الباطنية والرعاية الأولية مع خبرة واسعة في تشخيص وعلاج أمراض القلب.",
+                tags: ["أمراض باطنية", "علاج القلب"],
+                badge: "قلب وباطنة",
+                image: "img/doctors/555.jpg"
+            },
+            {
+                name: "د. نقاء فارع",
+                specialty: "أخصائية نساء وتوليد",
+                description: "متخصصة في رعاية صحة المرأة، بما في ذلك الحمل والولادة وأمراض النساء المختلفة.",
+                tags: ["نساء وتوليد", "رعاية حمل"],
+                badge: "نساء وولادة",
+                image: "img/doctors/666.jpg"
+            }
+        ];
+        
+        showAllDoctorsBtn.addEventListener('click', () => {
+            const btnIcon = showAllDoctorsBtn.querySelector('i');
+            const btnText = showAllDoctorsBtn.querySelector('span');
+
+            if (!doctorsShown) {
+                additionalDoctors.forEach(doctor => {
+                    const doctorCard = document.createElement('div');
+                    doctorCard.className = 'doctor-card-modern group additional-doctor';
+                    doctorCard.innerHTML = `
+                        <div class="doctor-img-wrapper">
+                            <img src="${doctor.image}" onerror="this.src='https://via.placeholder.com/400x500?text=${doctor.name}'" alt="${doctor.name}">
+                            <div class="social-overlay">
+                                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="social-icon" style="transition-delay: 0.1s"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                        <div class="p-6 text-center">
+                            <h3 class="text-xl font-bold text-blue-800 mb-1">${doctor.name}</h3>
+                            <p class="text-red-600 font-medium mb-3 text-sm">${doctor.specialty}</p>
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-2">${doctor.description}</p>
+                            <div class="flex justify-center space-x-2 space-x-reverse">
+                                <span class="bg-blue-50 text-blue-800 px-2 py-1 rounded text-xs">${doctor.badge}</span>
+                            </div>
+                        </div>
+                    `;
+                    doctorsContainer.appendChild(doctorCard);
+                });
+                btnText.textContent = 'إخفاء بعض الأطباء';
+                btnIcon.className = 'fas fa-arrow-up mr-2 transition-transform duration-300';
+                doctorsShown = true;
+            } else {
+                const additionalCards = document.querySelectorAll('.additional-doctor');
+                additionalCards.forEach(card => card.remove());
+                btnText.textContent = 'عرض المزيد من الأطباء';
+                btnIcon.className = 'fas fa-arrow-down mr-2 transition-transform duration-300';
+                doctorsShown = false;
+                document.getElementById('doctors').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // --- NEWS SHOW MORE/LESS FUNCTIONALITY ---
+        const showAllNewsBtn = document.getElementById('showAllNewsBtn');
+        const newsContainer = document.getElementById('newsContainer');
+        let newsShown = false;
+
+        const additionalNews = [
+            {
+                date: "25 ديسمبر",
+                category: "إنجاز طبي",
+                title: "نجاح عملية قلب دقيقة ونادرة",
+                summary: "أجرى فريق جراحة القلب في المستشفى عملية دقيقة لمريض يبلغ من العمر 60 عاماً، تكللت بالنجاح التام بفضل الله.",
+                fullContent: "أجرى فريق جراحة القلب في مستشفى الإحسان، بقيادة الدكتور الاستشاري محمد الصالح، عملية قلب مفتوح دقيقة ونادرة لمريض يبلغ من العمر 60 عاماً كان يعاني من انسداد في الشرايين التاجية وتشوه في الصمام الميترالي. استغرقت العملية 6 ساعات وتكللت بالنجاح التام ولله الحمد، وغادر المريض المستشفى وهو بصحة جيدة.",
+                image: "https://images.unsplash.com/photo-1551076805-e1869033e561?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                date: "05 يناير",
+                category: "توعية",
+                title: "حملة التوعية بسرطان الثدي",
+                summary: "أطلق المستشفى حملة توعوية واسعة للكشف المبكر عن سرطان الثدي، شملت فحوصات مجانية وندوات تثقيفية.",
+                fullContent: "تزامناً مع الشهر العالمي للتوعية بسرطان الثدي، أطلق مستشفى الإحسان حملته السنوية 'أنتِ الحياة' للكشف المبكر. شملت الحملة تقديم فحوصات الماموجرام مجاناً لأكثر من 200 سيدة، بالإضافة إلى إقامة ندوات تثقيفية حول أهمية الفحص الذاتي وطرق الوقاية. شهدت الحملة إقبالاً كبيراً وتفاعلاً إيجابياً من المجتمع المحلي.",
+                image: "https://images.unsplash.com/photo-1579154204601-01588f351e67?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                date: "12 يناير",
+                category: "تطوير",
+                title: "افتتاح قسم الأطفال الجديد",
+                summary: "تم بحمد الله افتتاح قسم الأطفال المطور بأحدث التجهيزات وغرف الألعاب لتوفير بيئة مريحة للأطفال.",
+                fullContent: "في إطار سعينا المستمر لتقديم أفضل الخدمات، تم افتتاح قسم الأطفال الجديد في مستشفى الإحسان. يتميز القسم بتصميمه المبهج للأطفال، ويحتوي على غرف تنويم مجهزة بأحدث الأسرة الطبية، ومنطقة ألعاب ترفيهية، بالإضافة إلى وحدة عناية مركزة لحديثي الولادة (NICU) مزودة بأحدث الحاضنات وأجهزة التنفس الصناعي.",
+                image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+            }
+        ];
+
+        showAllNewsBtn.addEventListener('click', () => {
+            const btnIcon = showAllNewsBtn.querySelector('i');
+            const btnText = showAllNewsBtn.querySelector('span');
+
+            if (!newsShown) {
+                additionalNews.forEach(news => {
+                    const newsCard = document.createElement('article');
+                    newsCard.className = 'news-card group h-full flex flex-col additional-news';
+                    newsCard.innerHTML = `
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="${news.image}" alt="${news.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div class="news-date">
+                                <span class="block text-lg font-bold">${news.date.split(' ')[0]}</span>
+                                <span class="block text-xs">${news.date.split(' ')[1]}</span>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-blue-600 text-xs font-bold mb-2">${news.category}</span>
+                            <h3 class="text-lg font-bold text-blue-900 mb-3 group-hover:text-red-600 transition-colors">${news.title}</h3>
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-3 flex-grow news-summary">${news.summary}</p>
+                            <p class="hidden full-content">${news.fullContent}</p>
+                            <button class="text-blue-700 font-bold text-sm hover:text-red-600 flex items-center mt-auto read-more-btn">
+                                اقرأ المزيد <i class="fas fa-arrow-left mr-2 text-xs"></i>
+                            </button>
+                        </div>
+                    `;
+                    newsContainer.appendChild(newsCard);
+                });
+                
+                // Re-attach modal event listeners to new buttons
+                attachModalListeners();
+                
+                btnText.textContent = 'عرض أقل';
+                btnIcon.className = 'fas fa-arrow-up mr-2 transition-transform duration-300';
+                newsShown = true;
+            } else {
+                const additionalCards = document.querySelectorAll('.additional-news');
+                additionalCards.forEach(card => card.remove());
+                btnText.textContent = 'عرض كل الأخبار';
+                btnIcon.className = 'fas fa-arrow-down mr-2 transition-transform duration-300';
+                newsShown = false;
+                document.getElementById('news').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // --- NEWS MODAL LOGIC ---
+        const modal = document.getElementById('newsModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalImage = document.getElementById('modalImage');
+        const modalDate = document.getElementById('modalDate');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalContent = document.getElementById('modalContent');
+
+        function openModal(card) {
+            const title = card.querySelector('h3').textContent;
+            const category = card.querySelector('span.text-blue-600').textContent;
+            const dateDay = card.querySelector('.news-date .block:first-child').textContent;
+            const dateMonth = card.querySelector('.news-date .block:last-child').textContent;
+            const imageSrc = card.querySelector('img').src;
+            const fullText = card.querySelector('.full-content').textContent;
+
+            modalTitle.textContent = title;
+            modalCategory.textContent = category;
+            modalDate.textContent = `${dateDay} ${dateMonth}`;
+            modalImage.src = imageSrc;
+            modalContent.textContent = fullText;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('active');
+                modal.classList.remove('opacity-0');
+            }, 10);
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        function attachModalListeners() {
+            const readMoreBtns = document.querySelectorAll('.read-more-btn');
+            readMoreBtns.forEach(btn => {
+                // Remove old listener to avoid duplicates if re-attaching
+                const newBtn = btn.cloneNode(true);
+                btn.parentNode.replaceChild(newBtn, btn);
+                
+                newBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const card = newBtn.closest('.news-card');
+                    openModal(card);
+                });
+            });
+        }
+
+        // Initial attachment
+        attachModalListeners();
+        
+        // --- INFO MODAL LOGIC (For Footer Links) ---
+        const infoModal = document.getElementById('infoModal');
+        const infoModalTitle = document.getElementById('infoModalTitle');
+        const infoModalContent = document.getElementById('infoModalContent');
+        
+        // Content Data
+        const infoContent = {
+            'privacy': {
+                title: 'سياسة الخصوصية',
+                html: '<p>في مستشفى الإحسان الحديث، نلتزم بحماية خصوصية مرضانا وزوارنا. تتضمن سياستنا الحفاظ على سرية السجلات الطبية وعدم مشاركتها إلا مع الأطراف المعنية بالعلاج أو بموجب القانون. يتم جمع البيانات لأغراض تحسين الخدمة الطبية والتواصل معكم فقط، ونطبق أحدث بروتوكولات الأمان الإلكتروني لحماية بياناتكم.</p>'
+            },
+            'terms': {
+                title: 'الشروط والأحكام',
+                html: '<p>باستخدامك لموقعنا أو خدماتنا، فإنك توافق على الالتزام بالقوانين واللوائح المعمول بها. جميع المحتويات الطبية المنشورة هي لأغراض إعلامية ولا تغني عن استشارة الطبيب. المستشفى غير مسؤول عن أي استخدام خاطئ للمعلومات. نحتفظ بالحق في تعديل الأسعار أو الخدمات بناءً على الضرورة الطبية والإدارية.</p>'
+            },
+            'visiting': {
+                title: 'مواعيد الزيارة',
+                html: `
+                    <ul class="info-list">
+                        <li><strong>الأقسام الداخلية (أجنحة التنويم):</strong> يومياً من الساعة 4:00 عصراً حتى الساعة 8:00 مساءً.</li>
+                        <li><strong>العناية المركزة (ICU):</strong> يومياً من الساعة 5:00 عصراً حتى 6:00 مساءً (يسمح بزيارة شخص واحد فقط لفترة قصيرة).</li>
+                        <li><strong>قسم الأطفال:</strong> يسمح بوجود مرافق واحد (الأم) على مدار الساعة. الزيارة العامة من 4:00 عصراً حتى 7:00 مساءً.</li>
+                        <li>يرجى الالتزام بالهدوء وعدم اصطحاب الأطفال دون سن 12 عاماً لزيارة المرضى حرصاً على سلامتهم.</li>
+                    </ul>
+                `
+            },
+            'admission': {
+                title: 'إجراءات الدخول والخروج',
+                html: `
+                    <h4 class="font-bold mb-2">إجراءات الدخول:</h4>
+                    <ul class="info-list">
+                        <li>إحضار الهوية الشخصية (البطاقة أو الجواز) وبطاقة التأمين الطبي (إن وجدت).</li>
+                        <li>إحضار أمر التنويم من الطبيب المعالج.</li>
+                        <li>التوجه لمكتب الدخول لفتح الملف ودفع المبلغ المقدم (للحالات النقدية) أو الحصول على الموافقة (للتأمين).</li>
+                    </ul>
+                    <h4 class="font-bold mb-2 mt-4">إجراءات الخروج:</h4>
+                    <ul class="info-list">
+                        <li>يقوم الطبيب بكتابة أمر الخروج.</li>
+                        <li>يتم إرسال الملف لقسم الحسابات لمراجعته وإقفاله.</li>
+                        <li>التوجه للصندوق لتسوية الحساب واستلام ورقة الخروج.</li>
+                        <li>استلام الأدوية من الصيدلية والمغادرة بسلامة الله.</li>
+                    </ul>
+                `
+            },
+            'rights': {
+                title: 'حقوق وواجبات المرضى',
+                html: `
+                    <h4 class="font-bold mb-2">من حقوقك:</h4>
+                    <ul class="info-list">
+                        <li>الحصول على رعاية طبية محترمة وعادلة بغض النظر عن الجنس أو العرق أو الدين.</li>
+                        <li>معرفة اسم الطبيب المعالج وخطة العلاج المقترحة والبدائل المتاحة.</li>
+                        <li>الحفاظ على خصوصيتك وسرية معلوماتك الطبية.</li>
+                        <li>الموافقة أو الرفض على أي إجراء طبي بعد شرح المخاطر والفوائد.</li>
+                    </ul>
+                    <h4 class="font-bold mb-2 mt-4">من واجباتك:</h4>
+                    <ul class="info-list">
+                        <li>توفير معلومات دقيقة وكاملة عن حالتك الصحية وتاريخك المرضي.</li>
+                        <li>احترام قوانين المستشفى ومواعيد الزيارة وراحة المرضى الآخرين.</li>
+                        <li>الالتزام بخطة العلاج المتفق عليها مع الطبيب.</li>
+                    </ul>
+                `
+            },
+            'insurance': {
+                title: 'شركات التأمين',
+                html: `
+                    <p class="mb-4">نتشرف بخدمة حاملي بطاقات التأمين الطبي من كبرى الشركات المعتمدة. نسعى لتسهيل إجراءاتكم الطبية لضمان حصولكم على الرعاية دون تأخير.</p>
+                    <p>تشمل شبكتنا معظم شركات التأمين الرائدة في اليمن. يرجى التأكد من صلاحية بطاقتكم وشبكة التغطية قبل الزيارة. لمزيد من التفاصيل حول شركة محددة، يرجى الاتصال بمكتب خدمات التأمين في المستشفى.</p>
+                `
+            },
+            'faq': {
+                title: 'الأسئلة الشائعة',
+                html: `
+                    <div class="space-y-4">
+                        <div>
+                            <h5 class="font-bold text-blue-900">هل قسم الطوارئ يعمل طوال الوقت؟</h5>
+                            <p class="text-sm">نعم، قسم الطوارئ لدينا مجهز بالكامل ويعمل 24 ساعة يومياً، 7 أيام في الأسبوع لاستقبال جميع الحالات.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-blue-900">كيف يمكنني حجز موعد مع طبيب استشاري؟</h5>
+                            <p class="text-sm">يمكنك الحجز عبر الاتصال برقم الحجوزات 711617617 أو زيارة قسم الاستقبال في المستشفى.</p>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-blue-900">هل يتوفر لديكم مختبر وأشعة؟</h5>
+                            <p class="text-sm">نعم، يضم المستشفى مختبراً متطوراً ومركز أشعة متكامل (شامل الرنين والمقطعية) يعملان على مدار الساعة.</p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+        
+        function openInfoModal(type) {
+            const data = infoContent[type];
+            if (data) {
+                infoModalTitle.textContent = data.title;
+                infoModalContent.innerHTML = data.html;
+                
+                infoModal.classList.remove('hidden');
+                setTimeout(() => {
+                    infoModal.classList.add('active');
+                    infoModal.classList.remove('opacity-0');
+                }, 10);
+                document.body.style.overflow = 'hidden';
+            }
+        }
+        
+        function closeInfoModal() {
+            infoModal.classList.remove('active');
+            infoModal.classList.add('opacity-0');
+            setTimeout(() => {
+                infoModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+        
+        // Close on backdrop click
+        infoModal.addEventListener('click', (e) => {
+            if (e.target === infoModal) closeInfoModal();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
